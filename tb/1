@@ -1,0 +1,26 @@
+module top;
+	
+	import uvm_pkg::*;
+	`include "APB_SPI_pkg.sv"	
+	// add aadd another import statement for adding other testbench files
+	
+	bit clk;
+	
+	always #5 clk = ~clk;
+	
+	APB_interface APB_if (clk);
+	
+	SPI_interface SPI_if (clk);
+	
+	spi_core DUT(.PCLK(clk), .PRESETn(APB_interface.PRESET_N), .PADDR(APB_interface.PADDR_I), .PWRITE(APB_interface.PWRITE_I), .PSEL(APB_interface.PSEL_I), .PENABLE(APB_interface.PENABLE_I), .PSLVERR(APB_interface.PSLVERR),
+			.PREADY(APB_interface.PREADY_I), .PWDATA(APB_interface.PWDATA_I), .PRDATA(APB_interface.PRDATA_O), .miso(SPI_interface.miso_o), .ss(SPI_interface.ss_i), .sclk(SPI_interface.sclk),
+			 .spi_interrupt_request(SPI_interface.spi_intr_rqst_i), .mosi(SPI_interface.mosi_i));
+
+
+	initial
+		begin
+			uvm_config_db #(virtual APB_interface) :: set(null,"*","APB_interface",APB_if);
+			uvm_config_db #(virtual SPI_interface) :: set(null,"*","SPI_interface",SPI_if);
+		end
+		
+endmodule

@@ -1,0 +1,112 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06_Full64; Runtime version X-2025.06_Full64;  Nov 19 11:00 2026
+UVM_INFO /home/cad/eda/SYNOPSYS/vcs_all_vX-2025.06/vcs/X-2025.06/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test APB_SPI_test...
+UVM_INFO ../APB_AGT/APB_agent.sv(35) @ 0: uvm_test_top.envh.apb_agent [APB_agent] APB_MONITOR BUILT
+UVM_INFO ../APB_AGT/APB_driver.sv(33) @ 0: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] APB_DRIVER BUILT
+UVM_INFO ../APB_AGT/APB_monitor.sv(39) @ 0: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR BUILT
+UVM_INFO ../SPI_AGT/SPI_agent.sv(35) @ 0: uvm_test_top.envh.spi_agent [SPI_agent] SPI_AGENT BUILT
+UVM_INFO ../SPI_AGT/SPI_driver.sv(33) @ 0: uvm_test_top.envh.spi_agent.spi_drv [SPI_driver] SPI_DRIVER BUILT
+UVM_INFO ../SPI_AGT/SPI_monitor.sv(39) @ 0: uvm_test_top.envh.spi_agent.spi_mon [SPI_monitor] SPI_MONITOR BUILT
+UVM_INFO /home/cad/eda/SYNOPSYS/vcs_all_vX-2025.06/vcs/X-2025.06/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------
+Name                       Type                       Size  Value
+-----------------------------------------------------------------
+uvm_test_top               APB_SPI_test               -     @349 
+  envh                     APB_SPI_ENV                -     @371 
+    apb_agent              APB_agent                  -     @385 
+      apb_drv              APB_driver                 -     @557 
+        rsp_port           uvm_analysis_port          -     @576 
+        seq_item_port      uvm_seq_item_pull_port     -     @566 
+      apb_mon              APB_monitor                -     @547 
+      apb_seqrh            APB_sequencer              -     @586 
+        rsp_export         uvm_analysis_export        -     @595 
+        seq_item_export    uvm_seq_item_pull_imp      -     @713 
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+    apb_spi_vir_seqrh      APB_SPI_virtual_sequencer  -     @407 
+      apb_seqrh            APB_sequencer              -     @740 
+        rsp_export         uvm_analysis_export        -     @749 
+        seq_item_export    uvm_seq_item_pull_imp      -     @867 
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+      rsp_export           uvm_analysis_export        -     @416 
+      seq_item_export      uvm_seq_item_pull_imp      -     @534 
+      spi_seqrh            SPI_sequencer              -     @877 
+        rsp_export         uvm_analysis_export        -     @886 
+        seq_item_export    uvm_seq_item_pull_imp      -     @1004
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+      arbitration_queue    array                      0     -    
+      lock_queue           array                      0     -    
+      num_last_reqs        integral                   32    'd1  
+      num_last_rsps        integral                   32    'd1  
+    spi_agent              SPI_agent                  -     @398 
+      spi_drv              SPI_driver                 -     @1037
+        rsp_port           uvm_analysis_port          -     @1056
+        seq_item_port      uvm_seq_item_pull_port     -     @1046
+      spi_mon              SPI_monitor                -     @1027
+      spi_seqrh            SPI_sequencer              -     @1066
+        rsp_export         uvm_analysis_export        -     @1075
+        seq_item_export    uvm_seq_item_pull_imp      -     @1193
+        arbitration_queue  array                      0     -    
+        lock_queue         array                      0     -    
+        num_last_reqs      integral                   32    'd1  
+        num_last_rsps      integral                   32    'd1  
+-----------------------------------------------------------------
+
+UVM_INFO /home/cad/eda/SYNOPSYS/vcs_all_vX-2025.06/vcs/X-2025.06/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APB_agent]     1
+[APB_driver]     1
+[APB_monitor]     1
+[RNTST]     1
+[SPI_agent]     1
+[SPI_driver]     1
+[SPI_monitor]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called from file "/home/cad/eda/SYNOPSYS/vcs_all_vX-2025.06/vcs/X-2025.06/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time                    0
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 0 ps
+CPU Time:      0.180 seconds;       Data structure size:   0.3Mb
+Thu Nov 19 11:00:06 2026
