@@ -1,0 +1,15 @@
+{D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v} {1 {vlog -work work -stats=none {D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module baud_rate_generator_tb
+
+Top level modules:
+	baud_rate_generator_tb
+
+} {} {}} {D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v} {1 {vlog -work work -stats=none {D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module baud_rate_generator
+
+Top level modules:
+	baud_rate_generator
+
+} {} {}}

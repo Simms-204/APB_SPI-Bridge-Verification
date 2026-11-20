@@ -1,0 +1,96 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/intelFPGA_lite/18.1
+vBaud_Generator
+Z0 !s110 1787849905
+!i10b 1
+!s100 UN`Zi55dBc;n32k5P=T=P3
+IPkcmd5L;6Rb39^NjSZ7H41
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+Z2 dD:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/sim
+w1780124063
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v
+L0 1
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+!s108 1787849904.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v|
+!i113 1
+Z4 o-work work
+Z5 tCvgOpt 0
+n@baud_@generator
+vBaud_Generator_tb
+R0
+!i10b 1
+!s100 S46J3XK@L]WnR_Czg?M7]1
+I^TjIAC?6ia]hP@VJ6f:zo3
+R1
+R2
+w1780165514
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v
+L0 1
+R3
+r1
+!s85 0
+31
+!s108 1787849905.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v|
+!i113 1
+R4
+R5
+n@baud_@generator_tb
+vbaud_rate_generator
+!s110 1780163265
+!i10b 1
+!s100 I`=fl]3U`hG@fdCh^X7Bm0
+IeKiQafg>4h6S@ib2`nkQh2
+R1
+R2
+w1780163019
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v
+L0 1
+R3
+r1
+!s85 0
+31
+!s108 1780163265.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v|
+!i113 1
+R4
+R5
+vbaud_rate_generator_tb
+!s110 1780163369
+!i10b 1
+!s100 l=WBMBkg6KSMU9]JP@]lM2
+InXn:KRCUWz>^B5>>mDcel2
+R1
+R2
+w1780163125
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v
+L0 1
+R3
+r1
+!s85 0
+31
+!s108 1780163369.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/Baud_Generator_Block/tb/Abid_baud_rate_generator_tb.v|
+!i113 1
+R4
+R5

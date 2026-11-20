@@ -1,0 +1,54 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/intelFPGA_lite/18.1/ip
+vSPI__SHIFTER_TB
+Z0 !s110 1787851698
+!i10b 1
+!s100 j>VQA?nVAGH335zIb6ekQ3
+Ie=KzP?3O>224z2Q>SimgF0
+Z1 VDg1SIo80bB@j0V0VzS_@n1
+Z2 dD:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/sim
+w1785784202
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/tb/SPI__SHIFTER_TB.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/tb/SPI__SHIFTER_TB.v
+L0 2
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+!s108 1787851698.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/tb/SPI__SHIFTER_TB.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/tb/SPI__SHIFTER_TB.v|
+!i113 1
+Z4 o-work work
+Z5 tCvgOpt 0
+n@s@p@i__@s@h@i@f@t@e@r_@t@b
+vSPI_SHIFTER
+R0
+!i10b 1
+!s100 ^cKol3ZNNEN0C_FdCV5OH3
+I:9:;fM2I0f0_94G7?6I@o1
+R1
+R2
+w1785784067
+8D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v
+FD:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v
+L0 1
+R3
+r1
+!s85 0
+31
+!s108 1787851697.000000
+!s107 D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/intelFPGA_lite/18.1/New folder/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v|
+!i113 1
+R4
+R5
+n@s@p@i_@s@h@i@f@t@e@r
