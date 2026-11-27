@@ -12,7 +12,7 @@ version = 3
 class APB_driver extends uvm_driver#(APB_txn);
 	
 	`uvm_component_utils(APB_driver)
-	virtual APB_interface vif;			// create a handle for virtual interface here for APB_interface class
+	virtual APB_interface.DRV_MP vif;			// create a handle for virtual interface here for APB_interface class
 	
 	APB_agent_config apb_cfg;			// Declaring handle for agent configuration
 	
@@ -21,7 +21,7 @@ class APB_driver extends uvm_driver#(APB_txn);
 	extern function void build_phase(uvm_phase phase);
 	extern function void connect_phase(uvm_phase phase);
 	extern task run_phase(uvm_phase phase);
-	
+	extern task send_to_dut(APB_txn txn);	
 endclass
 
 	function APB_driver :: new (string name = "APB_driver", uvm_component parent);
@@ -41,5 +41,78 @@ endclass
 	endfunction
 	
 	task APB_driver :: run_phase(uvm_phase phase);
-	#100;
+		super.run_phase(phase);
+		
+		@ (vif.drv_cb)
+		vif.drv_cb.PRESET_N <= 1'b0;
+		@(vif.drv_cb)
+		vif.drv_cb.PRESET_N <= 1'b1;
+			
+		forever
+			begin
+			seq_item_port.get_next_item(req);
+			send_to_dut(req);
+			seq_item_port.item_done;
+			end
+		
+	endtask
+
+	task APB_driver :: send_to_dut (APB_txn txn);
+	
+		@(vif.drv_cb)
+		vif.drv_cb.PRESET_N <= 1'b1;
+		
+		vif.drv_cb.PSEL_I <= 1'b1;
+		
+		vif.drv_cb.PENABLE_I <= 1'b0;
+		
+		vif.drv_cb.PADDR_I <= txn.PADDR_I;
+		
+		vif.drv_cb.PWRITE_I <= txn.PWRITE_I;
+		
+		if(txn.PWRITE_I==1)
+		
+		vif.drv_cb.PWDATA_I <= txn.PWDATA_I;
+		
+		@(vif.drv_cb)
+		
+		vif.drv_cb.PENABLE_I <= 1'b1;
+		
+		wait(vif.drv_cb.PREADY_O)
+		
+		if(txn.PWRITE_I == 0)
+		
+		txn.PRDATA <= vif.drv_cb.PRDATA;
+		
+		`uvm_info(get_full_name(),$sformatf("The transaction sent to the DUT is %s",txn.sprint()),UVM_LOW)
+		
+		@(vif.drv_cb)
+		vif.drv_cb.PSEL_I <= 1'b1;
+		vif.drv_cb.PENABLE_I <= 1'b0;
+		
+		
+	endtask
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+						
 	endtask

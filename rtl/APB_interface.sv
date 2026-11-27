@@ -17,7 +17,7 @@ interface APB_interface(input bit clk);
 	
 	clocking drv_cb @(posedge clk);
 		default input #(INPUT_SKEW) output #(OUTPUT_SKEW);
-		output PCLK;
+	//	output PCLK;
 		output PRESET_N;
 		output PADDR_I;
 		output PSEL_I;
@@ -32,10 +32,10 @@ interface APB_interface(input bit clk);
 	
 	clocking mon_cb @(posedge clk);
 		default input #(INPUT_SKEW) output #(OUTPUT_SKEW);
-		output PRDATA_O;
-		output PREADY_O;
-		output PSLVERR_O;
-		input PCLK;
+		input PRDATA_O;
+		input PREADY_O;
+		input PSLVERR_O;
+	//	input PCLK;
 		input PRESET_N;
 		input PADDR_I;
 		input PSEL_I;

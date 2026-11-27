@@ -1,6 +1,6 @@
 interface SPI_interface(input bit clk);
-	logic [7:0]mosi_i;
-	logic [7:0]miso_o;
+	logic mosi_i;
+	logic miso_o;
 	logic ss_i;
 	logic sclk;
 	logic spi_intr_rqst_i;

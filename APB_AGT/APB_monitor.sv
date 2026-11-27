@@ -11,9 +11,13 @@ version = 4
 class APB_monitor extends uvm_monitor;
 
 	`uvm_component_utils(APB_monitor)
-	virtual APB_interface vif;	// create a handle for virtual interface here for APB_interface class
+	virtual APB_interface.MON_MP vif;	// create a handle for virtual interface here for APB_interface class
 	
 	APB_agent_config apb_cfg;
+
+	APB_txn txn; // Object for monitoring the APB_txn coming from the interface
+
+	uvm_analysis_port #(APB_txn) apb_mon_port // analysis port for APB_monitor
 	
 	extern function new(string name = "APB_monitor", uvm_component parent);
 	
@@ -58,6 +62,7 @@ endclass
 	
 	task APB_monitor :: run_phase (uvm_phase phase);
 	
+	
 		forever
 			collect_data();
 			
@@ -66,8 +71,35 @@ endclass
 	
 	
 	task APB_monitor :: collect_data ();
-	
-		#100;
 		
+		txn = APB_txn :: type_id :: create ("txn");
+
+		@(vif.mon_cb) // : the new call waits for edge N+1, so the transfer is handled once and time advances.
+	
+		wait(vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I && vif.mon_cb.PREADY_O)
+		
+		txn.PRESET_N = vif.mon_cb.PRESET_N;
+		
+		txn.PWRITE_I = vif.mon_cb.PWRITE_I;
+		
+		txn.PADDR_I  = vif.mon_cb.PADDR_I;
+		
+		txn.PSEL_I    = vif.mon_cb.PSEL_I;
+		
+		txn.PENABLE_I = vif.mon_cb.PENABLE_I;
+
+		txn.PREADY_O = vif.mon_cb.PREADY_O;
+
+		if(vif.mon_cb.PWRITE_I)
+		
+		txn.PWDATA  = vif.mon_cb.PWDATA;
+		
+		else
+	
+		txn.PRDATA  = vif.mon_cb.PRDATA;
+
+		`uvm_info(get_type_name(),$sformatf("the transaction which is monitored is as follows %s"txn.sprint()),UVM_LOW)
+
+		apb_mon_port.write(txn);
 	endtask
 		

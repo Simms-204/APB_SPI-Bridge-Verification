@@ -1,0 +1,15 @@
+/home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/tb/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v {1 {vlog -work work -vopt -stats=none /home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/tb/APB_Project/Baud_Generator_Block/rtl/Baud_Generator.v
+QuestaSim-64 vlog 2024.1_2 Compiler 2024.03 Mar 28 2024
+-- Compiling module Baud_Generator
+
+Top level modules:
+	Baud_Generator
+
+} {} {}} /home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/tb/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v {1 {vlog -work work -vopt -stats=none /home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/tb/APB_Project/Baud_Generator_Block/tb/Baud_Generator_tb.v
+QuestaSim-64 vlog 2024.1_2 Compiler 2024.03 Mar 28 2024
+-- Compiling module Baud_Generator_tb
+
+Top level modules:
+	Baud_Generator_tb
+
+} {} {}}

@@ -11,10 +11,22 @@ version = 9
 class SPI_monitor extends uvm_monitor;
 
 	`uvm_component_utils(SPI_monitor)
-	virtual SPI_interface vif;	// create a handle for virtual interface here for SPI_interface class
+	virtual SPI_interface.MON_MP vif;	// create a handle for virtual interface here for SPI_interface class
 	
 	SPI_agent_config spi_cfg;
+
+	SPI_txn txn;
+
+	bit ctrl [7:0];
+
+	bit cpol;
 	
+	bit cpha;
+
+	bit lsbfe;
+	
+	uvm_analysis_port #(SPI_txn) monitor_port;
+
 	extern function new(string name = "SPI_monitor", uvm_component parent);
 	
 	extern function void build_phase(uvm_phase phase);
@@ -40,7 +52,11 @@ endclass
 		
 		if(!uvm_config_db #(SPI_agent_config):: get (this, "", "SPI_agent_config", spi_cfg))	// write the proper agent configuration file get
 			`uvm_fatal("SPI_driver","Not able to get the agent configuration check if set or not")
-			
+
+		if(!uvm_config_db #(bit [7:0]) :: get (this, "", "bit[7:0]",ctrl))
+                        `uvm_fatal ("SPI_driver", "Not able to get the ctrl  register 1 bits from test")
+
+					
 	endfunction
 	
 	
@@ -52,6 +68,12 @@ endclass
 		
 		vif = spi_cfg.vif; 	// give the name of the configuration file object here
 		
+		lsbfe = ctrl[0];
+
+                cpol = ctrl[3];
+
+                cpha = ctrl[2];
+
 	endfunction
 	
 	
@@ -67,7 +89,31 @@ endclass
 	
 	task SPI_monitor :: collect_data ();
 	
-		#100;
+		txn = SPI_txn :: type_id :: create ("txn");
 		
+		
+			
+				wait(!vif.mon_cb.ss)
+					
+					for(int i = 0 ; i < 8 ; i++)
+						
+						bit idx = (lsbfe) ? i : 7 - i; 
+						
+						if(cpol ^ cpha)
+							begin
+								@(negedge vif.mon_cb.sclk)
+							end
+						else
+							begin
+								@(posedge vif.mon_cb.sclk)
+							end
+							
+						txn.mosi_i[idx] = vif.mon_cb.mosi_i;
+						
+						txn.miso_o[idx] = vif.mon_cb.miso_o;
+					
+						txn.spi_intr_rqst_i = vif.mon_cb.spi_intr_rqst_i;
+	
+						monitor_port.write(txn);		
 	endtask
 		
