@@ -13,12 +13,17 @@ import uvm_pkg :: *;
 `include "APB_monitor.sv"
 `include "APB_sequencer.sv"
 `include "APB_agent.sv"
+`include "APB_sequence"
+
 `include "SPI_txn.sv"
 `include "SPI_driver.sv"
 `include "SPI_monitor.sv"
 `include "SPI_sequencer.sv"
 `include "SPI_agent.sv"
+`include "SPI_sequence"
 `include "APB_SPI_virtual_sequencer.sv"
+`include "APB_SPI_virtual_sequence"
+`include "APB_SPI_scoreboard"
 `include "APB_SPI_ENV.sv"
 `include "APB_SPI_test.sv"
 
