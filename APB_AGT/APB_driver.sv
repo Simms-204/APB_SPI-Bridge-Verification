@@ -12,54 +12,95 @@ version = 3
 class APB_driver extends uvm_driver#(APB_txn);
 	
 	`uvm_component_utils(APB_driver)
+
 	virtual APB_interface.DRV_MP vif;			// create a handle for virtual interface here for APB_interface class
 	
 	APB_agent_config apb_cfg;			// Declaring handle for agent configuration
 	
 	
 	extern function new(string name = "APB_driver", uvm_component parent);
+
 	extern function void build_phase(uvm_phase phase);
+
 	extern function void connect_phase(uvm_phase phase);
+
 	extern task run_phase(uvm_phase phase);
+
 	extern task send_to_dut(APB_txn txn);	
+
 endclass
 
+
+
 	function APB_driver :: new (string name = "APB_driver", uvm_component parent);
+
 		super.new(name,parent);
+
 	endfunction 
+
+
+
 	
 	function void APB_driver :: build_phase (uvm_phase phase);
+
 		super.build_phase(phase);
+
 		`uvm_info(get_type_name(), "APB_DRIVER BUILT",UVM_MEDIUM)
-		if(!uvm_config_db #(APB_agent_config):: get (this,"","APB_agent_config",apb_cfg))	// write the proper agent configuration file get
+
+		if(!uvm_config_db #(APB_agent_config):: get (this,"","APB_agent_config",apb_cfg))	
+		// write the proper agent configuration file get
+
 			`uvm_fatal("APB_driver","Not able to get the agent configuration check if set or not")
+
 	endfunction
+
+
 	
 	function void APB_driver :: connect_phase(uvm_phase phase); 
+
 		super.connect_phase(phase); //actually there is no super.connect_phase necessary here
+
 		vif = apb_cfg.vif ;	// give the name of the configuration file object here
+
 	endfunction
+
+
+
 	
 	task APB_driver :: run_phase(uvm_phase phase);
+
 		super.run_phase(phase);
 		
-		@ (vif.drv_cb)
+		@ (vif.drv_cb);
+
 		vif.drv_cb.PRESET_N <= 1'b0;
-		@(vif.drv_cb)
+
+		@(vif.drv_cb);
+
 		vif.drv_cb.PRESET_N <= 1'b1;
 			
 		forever
+
 			begin
+
+			`uvm_info(get_type_name(),$sformatf("Waiting for the transaction from sequencer"),UVM_LOW)
+
 			seq_item_port.get_next_item(req);
+
+			`uvm_info(get_type_name(),$sformatf("The transaction received from sequencer is %s",req.sprint()),UVM_LOW)
+
 			send_to_dut(req);
-			seq_item_port.item_done;
+
+			seq_item_port.item_done();
+
 			end
 		
 	endtask
 
 	task APB_driver :: send_to_dut (APB_txn txn);
 	
-		@(vif.drv_cb)
+		@(vif.drv_cb);
+
 		vif.drv_cb.PRESET_N <= 1'b1;
 		
 		vif.drv_cb.PSEL_I <= 1'b1;
@@ -71,23 +112,39 @@ endclass
 		vif.drv_cb.PWRITE_I <= txn.PWRITE_I;
 		
 		if(txn.PWRITE_I==1)
+
+			begin
 		
-		vif.drv_cb.PWDATA_I <= txn.PWDATA_I;
+				vif.drv_cb.PWDATA_I <= txn.PWDATA_I;
+
+			end
+
+		`uvm_info(get_full_name(),$sformatf("The transaction is sent to DUT in setup phase %s",txn.sprint()),UVM_LOW)
 		
-		@(vif.drv_cb)
+		@(vif.drv_cb);
 		
 		vif.drv_cb.PENABLE_I <= 1'b1;
+
+		`uvm_info(get_full_name(),$sformatf("The FSM is in enable phase %s",txn.sprint()),UVM_LOW)
 		
 		wait(vif.drv_cb.PREADY_O)
 		
 		if(txn.PWRITE_I == 0)
-		
-		txn.PRDATA <= vif.drv_cb.PRDATA;
+
+		begin
+			txn.PRDATA <= vif.drv_cb.PRDATA;
+
+			`uvm_info(get_full_name(),$sformatf("The data read from the PRDATA is %b",txn.PRDATA),UVM_LOW)
+		end
+
+
 		
 		`uvm_info(get_full_name(),$sformatf("The transaction sent to the DUT is %s",txn.sprint()),UVM_LOW)
 		
-		@(vif.drv_cb)
-		vif.drv_cb.PSEL_I <= 1'b1;
+		@(vif.drv_cb); //Getting back to idle phase of the FSM
+
+		vif.drv_cb.PSEL_I <= 1'b0;
+
 		vif.drv_cb.PENABLE_I <= 1'b0;
 		
 		

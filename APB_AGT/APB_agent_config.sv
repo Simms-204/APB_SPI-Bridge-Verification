@@ -22,7 +22,9 @@ class APB_agent_config extends uvm_object;
 endclass
 
 function APB_agent_config :: new (string name = "APB_agent_config");	
+
 	super.new(name);
+	
 endfunction
 
 	

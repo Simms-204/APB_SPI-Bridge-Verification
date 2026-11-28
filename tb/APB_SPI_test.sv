@@ -144,7 +144,7 @@ endclass
 
 		rst_vseq = reset_vseq :: type_id :: create ("rst_vseq");
 	
-		rst_vseq.start(envh.apb_agent);
+		rst_vseq.start(envh.apb_spi_vir_seqrh);
 
 		phase.drop_objection(this);		
 
@@ -188,7 +188,7 @@ endclass
 
 		c0c0l1seq = cpol0cpha0lsb1_vseq :: type_id :: create ("cpol0cpha0lsb1_vseq");
 	
-		c0c0l1seq.start(envh.apb_agent);
+		c0c0l1seq.start(envh.apb_spi_vir_seqrh);
 
 		phase.drop_objection(this);		
 
@@ -234,7 +234,7 @@ endclass
 
 		c0c0l0seq = cpol0cpha0lsb0_vseq :: type_id :: create ("cpol0cpha0lsb0_vseq");
 	
-		c0c0l0seq.start(envh.apb_agent);
+		c0c0l0seq.start(envh.apb_spi_vir_seqrh);
 
 		phase.drop_objection(this);		
 
@@ -282,7 +282,7 @@ endclass
 
 		c0c1l1seq = cpol0cpha1lsb1_vseq :: type_id :: create ("cpol0cpha1lsb1_vseq");
 	
-		c0c1l1seq.start(envh.apb_agent);
+		c0c1l1seq.start(envh.apb_spi_vir_seqrh);
 
 		phase.drop_objection(this);		
 
@@ -295,7 +295,7 @@ class cpol0cpha1lsb0_test extends APB_SPI_test;
 
 	`uvm_component_utils(cpol0cpha1lsb0_test)
 
-	cpol0cpha1lsb0_vseq c0c0l1seq;
+	cpol0cpha1lsb0_vseq c0c1l0seq;
 
 	extern function new (string name = "cpol0cpha1lsb0_test",uvm_component parent);
 
@@ -312,9 +312,9 @@ endclass
 
 	endfunction
 
-	function void cpol0cpha1lsb1_test :: build_phase (uvm_phase phase);
+	function void cpol0cpha1lsb0_test :: build_phase (uvm_phase phase);
 
-		ctrl = 8'b1111_0010;
+		ctrl = 8'b1111_0110;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
 
@@ -323,16 +323,240 @@ endclass
 	endfunction
 
 	
-	task cpol0cpha1lsb1_test :: run_phase (uvm_phase phase);
+	task cpol0cpha1lsb0_test :: run_phase (uvm_phase phase);
 
 		phase.raise_objection(this);
 
-		c0c0l1seq = cpol0cpha1lsb1_vseq :: type_id :: create ("cpol0cpha1lsb1_vseq");
+		c0c1l0seq = cpol0cpha1lsb0_vseq :: type_id :: create ("cpol0cpha1lsb0_vseq");
 	
-		c0c0l1seq.start(envh.apb_agent);
+		c0c1l0seq.start(envh.apb_spi_vir_seqrh);
 
 		phase.drop_objection(this);		
 
 	endtask
 
+	
+class cpol1cpha0lsb1_test extends APB_SPI_test;
+
+	`uvm_component_utils(cpol1cpha0lsb1_test)
+
+	cpol1cpha0lsb1_vseq c1c0l1seq;
+
+	extern function new (string name = "cpol1cpha0lsb1_test",uvm_component parent);
+
+	extern function void build_phase (uvm_phase phase);
+
+	extern task run_phase (uvm_phase phase);
+
+endclass
+
+
+	function cpol1cpha0lsb1_test :: new (string name = "cpol1cpha0lsb1_test",uvm_component parent);
+
+		super.new (name,parent);
+
+	endfunction
+
+	function void cpol1cpha0lsb1_test :: build_phase (uvm_phase phase);
+
+		ctrl = 8'b1111_1011;
+
+	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
+
+
+
+	endfunction
+
+	
+	task cpol1cpha0lsb1_test :: run_phase (uvm_phase phase);
+
+		phase.raise_objection(this);
+
+		c1c0l1seq = cpol1cpha0lsb1_vseq :: type_id :: create ("cpol1cpha0lsb1_vseq");
+	
+		c1c0l1seq.start(envh.apb_spi_vir_seqrh);
+
+		phase.drop_objection(this);		
+
+	endtask
+
+
+class cpol1cpha0lsb0_test extends APB_SPI_test;
+
+	`uvm_component_utils(cpol1cpha0lsb0_test)
+
+	cpol1cpha0lsb0_vseq c1c0l0seq;
+
+	extern function new (string name = "cpol1cpha0lsb0_test",uvm_component parent);
+
+	extern function void build_phase (uvm_phase phase);
+
+	extern task run_phase (uvm_phase phase);
+
+endclass
+
+
+	function cpol1cpha0lsb0_test :: new (string name = "cpol1cpha0lsb0_test",uvm_component parent);
+
+		super.new (name,parent);
+
+	endfunction
+
+	function void cpol1cpha0lsb0_test :: build_phase (uvm_phase phase);
+
+		ctrl = 8'b1111_1010;
+
+	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
+
+
+
+	endfunction
+
+	
+	task cpol1cpha0lsb0_test :: run_phase (uvm_phase phase);
+
+		phase.raise_objection(this);
+
+		c1c0l0seq = cpol1cpha0lsb0_vseq :: type_id :: create ("cpol1cpha0lsb0_vseq");
+	
+		c1c0l0seq.start(envh.apb_spi_vir_seqrh);
+
+		phase.drop_objection(this);		
+
+	endtask
+
+
+
+
+class cpol1cpha1lsb1_test extends APB_SPI_test;
+
+	`uvm_component_utils(cpol1cpha1lsb1_test)
+
+	cpol1cpha1lsb1_vseq c1c1l1seq;
+
+	extern function new (string name = "cpol1cpha1lsb1_test",uvm_component parent);
+
+	extern function void build_phase (uvm_phase phase);
+
+	extern task run_phase (uvm_phase phase);
+
+endclass
+
+
+	function cpol1cpha1lsb1_test :: new (string name = "cpol1cpha1lsb1_test",uvm_component parent);
+
+		super.new (name,parent);
+
+	endfunction
+
+	function void cpol1cpha1lsb1_test :: build_phase (uvm_phase phase);
+
+		ctrl = 8'b1111_1111;
+
+	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
+
+
+
+	endfunction
+
+	
+	task cpol1cpha1lsb1_test :: run_phase (uvm_phase phase);
+
+		phase.raise_objection(this);
+
+		c1c1l1seq = cpol1cpha1lsb1_vseq :: type_id :: create ("cpol1cpha1lsb1_vseq");
+	
+		c1c1l1seq.start(envh.apb_spi_vir_seqrh);
+
+		phase.drop_objection(this);		
+
+	endtask
+
+
+class cpol1cpha1lsb0_test extends APB_SPI_test;
+
+	`uvm_component_utils(cpol1cpha1lsb0_test)
+
+	cpol1cpha1lsb0_vseq c1c1l0seq;
+
+	extern function new (string name = "cpol1cpha1lsb0_test",uvm_component parent);
+
+	extern function void build_phase (uvm_phase phase);
+
+	extern task run_phase (uvm_phase phase);
+
+endclass
+
+
+	function cpol1cpha1lsb0_test :: new (string name = "cpol1cpha1lsb0_test",uvm_component parent);
+
+		super.new (name,parent);
+
+	endfunction
+
+	function void cpol1cpha1lsb0_test :: build_phase (uvm_phase phase);
+
+		ctrl = 8'b1111_1110;
+
+	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
+
+
+
+	endfunction
+
+	
+	task cpol1cpha1lsb0_test :: run_phase (uvm_phase phase);
+
+		phase.raise_objection(this);
+
+		c1c1l0seq = cpol1cpha1lsb0_vseq :: type_id :: create ("cpol1cpha1lsb0_vseq");
+	
+		c1c1l0seq.start(envh.apb_spi_vir_seqrh);
+
+		phase.drop_objection(this);		
+
+	endtask
+
+
+class low_power_mode_test extends APB_SPI_test;
+
+	`uvm_component_utils(low_power_mode_test)
+
+	low_power_mode_vseqs lp_mod_seq;
+
+	extern function new (string name = "low_power_mode_test",uvm_component parent);
+
+	extern function void build_phase (uvm_phase phase);
+
+	extern task run_phase (uvm_phase phase);
+
+
+endclass
+
+
+	function low_power_mode_test :: new (string name = "low_power_mode_test",uvm_component parent);
+
+		super.new (name,parent);
+
+	endfunction
+
+	function void low_power_mode_test :: build_phase (uvm_phase phase);
+
+		ctrl = 8'b1011_0010;
+
+	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
+
+	endfunction
+
+	task low_power_mode_test :: run_phase (uvm_phase phase);
+
+		phase.raise_objection(this);
+
+		lp_mod_seq = low_power_mode_vseqs :: type_id :: create ("lp_mod_seq");
+	
+		lp_mod_seq.start(envh.apb_spi_vir_seqrh);
+
+		phase.drop_objection(this);
+
+	endtask
 	

@@ -11,6 +11,7 @@ version = 4
 class APB_monitor extends uvm_monitor;
 
 	`uvm_component_utils(APB_monitor)
+
 	virtual APB_interface.MON_MP vif;	// create a handle for virtual interface here for APB_interface class
 	
 	APB_agent_config apb_cfg;
@@ -31,20 +32,32 @@ class APB_monitor extends uvm_monitor;
 	
 endclass
 
+
+
 	function APB_monitor :: new (string name = "APB_monitor", uvm_component parent);
+
 		super.new(name,parent);
+
+		apb_mon_port = new("apb_mon_port",this); // creating analysis port for APB_monitor
+
 	endfunction 
 	
 	
 	
 	function void APB_monitor :: build_phase (uvm_phase phase);
+
 		super.build_phase(phase);
 		
 		`uvm_info(get_type_name(), "APB_MONITOR BUILT",UVM_MEDIUM)
 		
 		if(!uvm_config_db #(APB_agent_config):: get (this, "", "APB_agent_config", apb_cfg))	// write the proper agent configuration file get
-			`uvm_fatal("APB_driver","Not able to get the agent configuration check if set or not")
-			
+		
+			begin
+
+				`uvm_fatal("APB_driver","Not able to get the agent configuration check if set or not")
+
+			end
+
 	endfunction
 	
 	
@@ -62,9 +75,17 @@ endclass
 	
 	task APB_monitor :: run_phase (uvm_phase phase);
 	
+		super.run_phase(phase);
 	
 		forever
-			collect_data();
+
+			begin
+
+				`uvm_info(get_type_name(), "APB_MONITOR RUNNING",UVM_MEDIUM)
+
+				collect_data();
+
+			end
 			
 	endtask
 	
@@ -74,7 +95,9 @@ endclass
 		
 		txn = APB_txn :: type_id :: create ("txn");
 
-		@(vif.mon_cb) // : the new call waits for edge N+1, so the transfer is handled once and time advances.
+		`uvm_info(get_type_name(), "APB_MONITOR COLLECTING DATA",UVM_LOW)
+
+		@(vif.mon_cb); // : the new call waits for edge N+1, so the transfer is handled once and time advances.
 	
 		wait(vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I && vif.mon_cb.PREADY_O)
 		
@@ -91,15 +114,24 @@ endclass
 		txn.PREADY_O = vif.mon_cb.PREADY_O;
 
 		if(vif.mon_cb.PWRITE_I)
+
+			begin
 		
-		txn.PWDATA  = vif.mon_cb.PWDATA;
+				txn.PWDATA  = vif.mon_cb.PWDATA;
+
+			end
 		
 		else
+
+			begin
 	
-		txn.PRDATA  = vif.mon_cb.PRDATA;
+			txn.PRDATA  = vif.mon_cb.PRDATA;
+
+			end
 
 		`uvm_info(get_type_name(),$sformatf("the transaction which is monitored is as follows %s"txn.sprint()),UVM_LOW)
 
 		apb_mon_port.write(txn);
+
 	endtask
 		
