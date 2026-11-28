@@ -864,6 +864,10 @@ endclass
 		super.body();
 		if(!uvm_config_db #(bit [7:0]):: get (null,get_full_name(),"bit[7:0]",ctrl))
 			`uvm_fatal("low_power_mode","Cannot able to get ctrl variable")
+
+		repeat(1)
+
+		begin
 		
 		data1 = ctrl;
 		data2 = 8'b00011000;
@@ -872,20 +876,45 @@ endclass
 		req = APB_txn :: type_id :: create ("APB_txn");
 		
 		start_item(req);
+		
 		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		
+		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 000 %s",req.sprint()),UVM_LOW)
+		
 		finish_item(req);
 
-		start_item(req);
-                assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
-                finish_item(req);
-		
-		start_item(req);
-                assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
-                finish_item(req);	
+
 
 		start_item(req);
+        
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+                
+		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 001 %s",req.sprint()),UVM_LOW)		
+				
+		finish_item(req);
+
+
+		
+		start_item(req);
+                
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+                
+		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 010 %s",req.sprint()),UVM_LOW)		
+				
+		finish_item(req);	
+
+
+
+
+		start_item(req);
+
 		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
-                finish_item(req);
+                
+		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 101 %s",req.sprint()),UVM_LOW)
+				
+		finish_item(req);
+
+		end
 		
 	endtask	
 	
@@ -920,12 +949,18 @@ endclass
 	task cpol0cpha0lsb0 :: body ();
 		super.body();
 		
-	
+		repeat(1)
+
+		begin
 		req = APB_txn :: type_id :: create ("APB_txn");
 		
 		start_item(req);
-		assert(req.randomize() with {PRESET_N == 1'b1; PADDR_I == 3'101; PWRITE_I ==1'b1  ;});
+		
+		assert(req.randomize() with {PRESET_N == 1'b1; PADDR_I == 3'b101; PWRITE_I ==1'b1 ;});
+		
+		`uvm_info(get_type_name(),$sformatf("The read sequence for address 101 %s",req.sprint()),UVM_LOW)
+		
 		finish_item(req);
 
-		
+		end
 	endtask	
