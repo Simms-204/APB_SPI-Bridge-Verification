@@ -41,7 +41,7 @@ endclass
 			
 			if(spi_cfg.is_active == UVM_ACTIVE) // fill the correct configuration class handle later
 			begin
-				spi_drv = SPI_driver::type_id::create("spi_drv", this);
+				spi_drv = SPI_driver :: type_id :: create("spi_drv", this);
 				spi_seqrh = SPI_sequencer :: type_id :: create ("spi_seqrh", this);// create object for sequencer later
 			end
 	endfunction

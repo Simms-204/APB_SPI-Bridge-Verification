@@ -11,6 +11,7 @@ version = 9
 class SPI_monitor extends uvm_monitor;
 
 	`uvm_component_utils(SPI_monitor)
+
 	virtual SPI_interface.MON_MP vif;	// create a handle for virtual interface here for SPI_interface class
 	
 	SPI_agent_config spi_cfg;
@@ -40,21 +41,26 @@ class SPI_monitor extends uvm_monitor;
 endclass
 
 	function SPI_monitor :: new (string name = "SPI_monitor", uvm_component parent);
+
 		super.new(name,parent);
+
 	endfunction 
 	
 	
 	
 	function void SPI_monitor :: build_phase (uvm_phase phase);
+
 		super.build_phase(phase);
 		
 		`uvm_info(get_type_name(), "SPI_MONITOR BUILT",UVM_MEDIUM)
 		
 		if(!uvm_config_db #(SPI_agent_config):: get (this, "", "SPI_agent_config", spi_cfg))	// write the proper agent configuration file get
+
 			`uvm_fatal("SPI_driver","Not able to get the agent configuration check if set or not")
 
 		if(!uvm_config_db #(bit [7:0]) :: get (this, "", "bit[7:0]",ctrl))
-                        `uvm_fatal ("SPI_driver", "Not able to get the ctrl  register 1 bits from test")
+
+            `uvm_fatal ("SPI_driver", "Not able to get the ctrl  register 1 bits from test")
 
 					
 	endfunction
@@ -70,9 +76,9 @@ endclass
 		
 		lsbfe = ctrl[0];
 
-                cpol = ctrl[3];
+        cpol = ctrl[3];
 
-                cpha = ctrl[2];
+        cpha = ctrl[2];
 
 	endfunction
 	
@@ -81,7 +87,12 @@ endclass
 	task SPI_monitor :: run_phase (uvm_phase phase);
 	
 		forever
+
+			begin
+			
 			collect_data();
+			
+			end
 			
 	endtask
 	

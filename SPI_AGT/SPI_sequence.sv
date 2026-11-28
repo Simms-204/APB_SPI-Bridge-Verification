@@ -65,9 +65,10 @@ endclass
 
         task SPI_sequence1 :: body();
 
+		repeat(1)
+
 		req = SPI_txn :: type_id :: create ("req");
 
-		repeat(1)
 
 		begin		
 
@@ -75,7 +76,7 @@ endclass
 
 		assert(req.randomize());
 
-		req.print();		
+		`uvm_info(get_type_name(),$sformatf()"The SPI sequence is %s",req.sprint()),UVM_LOW)	
 
 		finish_item(req);
 	
