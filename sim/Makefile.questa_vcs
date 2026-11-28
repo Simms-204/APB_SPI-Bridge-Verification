@@ -1,0 +1,304 @@
+#Makefile for UVM Testbench - APB to SPI Bridge (APB_SPI-Bridge-Verification)
+
+# SIMULATOR = Questa for Mentor's Questasim
+# SIMULATOR = VCS for Synopsys's VCS
+# (or override on the command line, e.g.  make regress SIMULATOR=VCS)
+
+SIMULATOR = Questa
+
+#FSDB_PATH=/home/cad/eda/SYNOPSYS/VERDI_2022/verdi/T-2022.06-SP1/share/PLI/VCS/LINUX64
+FSDB_PATH = /home/cad/eda/SYNOPSYS/verdi_vX-2025.06/verdi/X-2025.06/share/PLI/VCS/linux64
+
+# Run this Makefile from the sim/ directory:  make -f Makefile.questa_vcs <target>
+# library name
+work= work
+
+# Interfaces (compiled first, they are used by the package and the top)
+RTL_IF  = ../rtl/APB_interface.sv ../rtl/SPI_interface.sv
+
+# DUT blocks (top_module + the 4 blocks it instantiates).
+# Paths contain spaces, so every file is quoted.
+RTL     = "../tb/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v" \
+          "../tb/APB_Project/SPI_Slave_Select_Block/rtl/SPI_Slave_select.v" \
+          "../tb/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v" \
+          "../tb/APB_Project/SPI_APB_Slave Interface/rtl/SPI_APB_SLAVE.v" \
+          "../tb/APB_Project/top block/top_module.v"
+
+SVTB1 = ../tb/top.sv
+INC   = +incdir+../tb +incdir+../APB_AGT +incdir+../SPI_AGT +incdir+../rtl
+SVTB2 = ../tb/APB_SPI_pkg.sv
+
+# test names (class names in tb/APB_SPI_test.sv)
+TEST0 = reset_test
+TEST1 = cpol0cpha0lsb1_test
+TEST2 = cpol0cpha0lsb0_test
+TEST3 = cpol0cpha1lsb1_test
+TEST4 = cpol0cpha1lsb0_test
+TEST5 = cpol1cpha0lsb1_test
+TEST6 = cpol1cpha0lsb0_test
+TEST7 = cpol1cpha1lsb1_test
+TEST8 = cpol1cpha1lsb0_test
+TEST9 = low_power_mode_test
+
+VSIMOPT= -vopt -voptargs=+acc
+VSIMCOV= -coverage -sva
+VSIMBATCH1= -c -do  " log -r /* ;coverage save -onexit mem_cov1;run -all; exit"
+VSIMBATCH2= -c -do  " log -r /* ;coverage save -onexit mem_cov2;run -all; exit"
+VSIMBATCH3= -c -do  " log -r /* ;coverage save -onexit mem_cov3;run -all; exit"
+VSIMBATCH4= -c -do  " log -r /* ;coverage save -onexit mem_cov4;run -all; exit"
+VSIMBATCH5= -c -do  " log -r /* ;coverage save -onexit mem_cov5;run -all; exit"
+VSIMBATCH6= -c -do  " log -r /* ;coverage save -onexit mem_cov6;run -all; exit"
+VSIMBATCH7= -c -do  " log -r /* ;coverage save -onexit mem_cov7;run -all; exit"
+VSIMBATCH8= -c -do  " log -r /* ;coverage save -onexit mem_cov8;run -all; exit"
+VSIMBATCH9= -c -do  " log -r /* ;coverage save -onexit mem_cov9;run -all; exit"
+VSIMBATCH10= -c -do  " log -r /* ;coverage save -onexit mem_cov10;run -all; exit"
+
+# VCS coverage metrics
+VCSCOV = -cm line+cond+fsm+tgl+branch+assert
+
+
+help:
+	@echo =============================================================================================================
+	@echo "! USAGE   	--  make -f Makefile.questa_vcs target                  							!"
+	@echo "! clean   	=>  clean the earlier log and intermediate files.  						!"
+	@echo "! sv_cmp  	=>  Create library and compile the code.           						!"
+	@echo "! run_test	=>  clean, compile & run the simulation for reset_test in batch mode.			!"
+	@echo "! run_test1	=>  run the simulation for cpol0cpha0lsb1_test in batch mode.			!"
+	@echo "! run_test2	=>  run the simulation for cpol0cpha0lsb0_test in batch mode.			!"
+	@echo "! run_test3	=>  run the simulation for cpol0cpha1lsb1_test in batch mode.			!"
+	@echo "! run_test4	=>  run the simulation for cpol0cpha1lsb0_test in batch mode.			!"
+	@echo "! run_test5	=>  run the simulation for cpol1cpha0lsb1_test in batch mode.			!"
+	@echo "! run_test6	=>  run the simulation for cpol1cpha0lsb0_test in batch mode.			!"
+	@echo "! run_test7	=>  run the simulation for cpol1cpha1lsb1_test in batch mode.			!"
+	@echo "! run_test8	=>  run the simulation for cpol1cpha1lsb0_test in batch mode.			!"
+	@echo "! run_test9	=>  run the simulation for low_power_mode_test in batch mode.			!"
+	@echo "! view_wave1	=>  To view the waveform of reset_test				!"
+	@echo "! view_wave2	=>  To view the waveform of cpol0cpha0lsb1_test				!"
+	@echo "! view_wave3	=>  To view the waveform of cpol0cpha0lsb0_test				!"
+	@echo "! view_wave4	=>  To view the waveform of cpol0cpha1lsb1_test				!"
+	@echo "! view_wave5	=>  To view the waveform of cpol0cpha1lsb0_test				!"
+	@echo "! view_wave6	=>  To view the waveform of cpol1cpha0lsb1_test				!"
+	@echo "! view_wave7	=>  To view the waveform of cpol1cpha0lsb0_test				!"
+	@echo "! view_wave8	=>  To view the waveform of cpol1cpha1lsb1_test				!"
+	@echo "! view_wave9	=>  To view the waveform of cpol1cpha1lsb0_test				!"
+	@echo "! view_wave10	=>  To view the waveform of low_power_mode_test				!"
+	@echo "! regress  	=>  clean, compile and run all testcases in batch mode.					!"
+	@echo "! report   	=>  To merge coverage reports for all testcases and convert to html format.			!"
+	@echo "! cov      	=>  To open merged coverage report in html format.						!"
+	@echo "! (simulator : SIMULATOR = $(SIMULATOR), change it at the top of this file or use make <target> SIMULATOR=VCS)	!"
+	@echo ====================================================================================================================
+
+clean : clean_$(SIMULATOR)
+sv_cmp : sv_cmp_$(SIMULATOR)
+run_test : run_test_$(SIMULATOR)
+run_test1 : run_test1_$(SIMULATOR)
+run_test2 : run_test2_$(SIMULATOR)
+run_test3 : run_test3_$(SIMULATOR)
+run_test4 : run_test4_$(SIMULATOR)
+run_test5 : run_test5_$(SIMULATOR)
+run_test6 : run_test6_$(SIMULATOR)
+run_test7 : run_test7_$(SIMULATOR)
+run_test8 : run_test8_$(SIMULATOR)
+run_test9 : run_test9_$(SIMULATOR)
+view_wave1 : view_wave1_$(SIMULATOR)
+view_wave2 : view_wave2_$(SIMULATOR)
+view_wave3 : view_wave3_$(SIMULATOR)
+view_wave4 : view_wave4_$(SIMULATOR)
+view_wave5 : view_wave5_$(SIMULATOR)
+view_wave6 : view_wave6_$(SIMULATOR)
+view_wave7 : view_wave7_$(SIMULATOR)
+view_wave8 : view_wave8_$(SIMULATOR)
+view_wave9 : view_wave9_$(SIMULATOR)
+view_wave10 : view_wave10_$(SIMULATOR)
+regress : regress_$(SIMULATOR)
+report : report_$(SIMULATOR)
+cov : cov_$(SIMULATOR)
+
+# ----------------------------- Start of Definitions for Mentor's Questa Specific Targets -------------------------------#
+
+sv_cmp_Questa:
+	vlib $(work)
+	vmap work $(work)
+	vlog -work $(work) $(INC) $(RTL_IF) $(RTL) $(SVTB2) $(SVTB1)
+
+run_test_Questa: sv_cmp
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH1)  -wlf wave_file1.wlf -l test1.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST0)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov1
+
+run_test1_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH2)  -wlf wave_file2.wlf -l test2.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST1)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov2
+
+run_test2_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH3)  -wlf wave_file3.wlf -l test3.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST2)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov3
+
+run_test3_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH4)  -wlf wave_file4.wlf -l test4.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST3)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov4
+
+run_test4_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH5)  -wlf wave_file5.wlf -l test5.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST4)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov5
+
+run_test5_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH6)  -wlf wave_file6.wlf -l test6.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST5)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov6
+
+run_test6_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH7)  -wlf wave_file7.wlf -l test7.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST6)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov7
+
+run_test7_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH8)  -wlf wave_file8.wlf -l test8.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST7)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov8
+
+run_test8_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH9)  -wlf wave_file9.wlf -l test9.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST8)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov9
+
+run_test9_Questa:
+	vsim -cvgperinstance $(VSIMOPT) $(VSIMCOV) $(VSIMBATCH10)  -wlf wave_file10.wlf -l test10.log  -sv_seed random  work.top +UVM_TESTNAME=$(TEST9)
+	vcover report  -cvg  -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov10
+
+view_wave1_Questa:
+	vsim -view wave_file1.wlf
+
+view_wave2_Questa:
+	vsim -view wave_file2.wlf
+
+view_wave3_Questa:
+	vsim -view wave_file3.wlf
+
+view_wave4_Questa:
+	vsim -view wave_file4.wlf
+
+view_wave5_Questa:
+	vsim -view wave_file5.wlf
+
+view_wave6_Questa:
+	vsim -view wave_file6.wlf
+
+view_wave7_Questa:
+	vsim -view wave_file7.wlf
+
+view_wave8_Questa:
+	vsim -view wave_file8.wlf
+
+view_wave9_Questa:
+	vsim -view wave_file9.wlf
+
+view_wave10_Questa:
+	vsim -view wave_file10.wlf
+
+report_Questa:
+	vcover merge mem_cov mem_cov1 mem_cov2 mem_cov3 mem_cov4 mem_cov5 mem_cov6 mem_cov7 mem_cov8 mem_cov9 mem_cov10
+	vcover report -cvg -details -nocompactcrossbins -codeAll -assert -directive -html mem_cov
+
+regress_Questa: clean_Questa run_test_Questa run_test1_Questa run_test2_Questa run_test3_Questa run_test4_Questa run_test5_Questa run_test6_Questa run_test7_Questa run_test8_Questa run_test9_Questa report_Questa cov_Questa
+
+cov_Questa:
+	firefox covhtmlreport/index.html&
+
+clean_Questa:
+	rm -rf transcript* *log* fcover* covhtml* mem_cov* *.wlf modelsim.ini work
+
+# ----------------------------- End of Definitions for Mentor's Questa Specific Targets -------------------------------#
+
+# ----------------------------- Start of Definitions for Synopsys's VCS Specific Targets -------------------------------#
+
+sv_cmp_VCS:
+	vcs -l vcs.log -timescale=1ns/1ps -sverilog -ntb_opts uvm -debug_access+all -full64 -kdb  -lca $(VCSCOV) -P $(FSDB_PATH)/novas.tab $(FSDB_PATH)/pli.a $(INC) $(RTL_IF) $(RTL) $(SVTB2) $(SVTB1)
+
+run_test_VCS:	clean_VCS  sv_cmp_VCS
+	@printf 'fsdbDumpfile wave1.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump1.tcl
+	./simv -l test1.log -ucli -do dump1.tcl $(VCSCOV) -cm_dir ./mem_cov1 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST0)
+	urg -dir mem_cov1.vdb -format both -report urgReport1
+
+run_test1_VCS:
+	@printf 'fsdbDumpfile wave2.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump2.tcl
+	./simv -l test2.log -ucli -do dump2.tcl $(VCSCOV) -cm_dir ./mem_cov2 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST1)
+	urg -dir mem_cov2.vdb -format both -report urgReport2
+
+run_test2_VCS:
+	@printf 'fsdbDumpfile wave3.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump3.tcl
+	./simv -l test3.log -ucli -do dump3.tcl $(VCSCOV) -cm_dir ./mem_cov3 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST2)
+	urg -dir mem_cov3.vdb -format both -report urgReport3
+
+run_test3_VCS:
+	@printf 'fsdbDumpfile wave4.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump4.tcl
+	./simv -l test4.log -ucli -do dump4.tcl $(VCSCOV) -cm_dir ./mem_cov4 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST3)
+	urg -dir mem_cov4.vdb -format both -report urgReport4
+
+run_test4_VCS:
+	@printf 'fsdbDumpfile wave5.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump5.tcl
+	./simv -l test5.log -ucli -do dump5.tcl $(VCSCOV) -cm_dir ./mem_cov5 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST4)
+	urg -dir mem_cov5.vdb -format both -report urgReport5
+
+run_test5_VCS:
+	@printf 'fsdbDumpfile wave6.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump6.tcl
+	./simv -l test6.log -ucli -do dump6.tcl $(VCSCOV) -cm_dir ./mem_cov6 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST5)
+	urg -dir mem_cov6.vdb -format both -report urgReport6
+
+run_test6_VCS:
+	@printf 'fsdbDumpfile wave7.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump7.tcl
+	./simv -l test7.log -ucli -do dump7.tcl $(VCSCOV) -cm_dir ./mem_cov7 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST6)
+	urg -dir mem_cov7.vdb -format both -report urgReport7
+
+run_test7_VCS:
+	@printf 'fsdbDumpfile wave8.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump8.tcl
+	./simv -l test8.log -ucli -do dump8.tcl $(VCSCOV) -cm_dir ./mem_cov8 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST7)
+	urg -dir mem_cov8.vdb -format both -report urgReport8
+
+run_test8_VCS:
+	@printf 'fsdbDumpfile wave9.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump9.tcl
+	./simv -l test9.log -ucli -do dump9.tcl $(VCSCOV) -cm_dir ./mem_cov9 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST8)
+	urg -dir mem_cov9.vdb -format both -report urgReport9
+
+run_test9_VCS:
+	@printf 'fsdbDumpfile wave10.fsdb\nfsdbDumpvars 0 top\nrun\nexit\n' > dump10.tcl
+	./simv -l test10.log -ucli -do dump10.tcl $(VCSCOV) -cm_dir ./mem_cov10 +ntb_random_seed_automatic +UVM_TESTNAME=$(TEST9)
+	urg -dir mem_cov10.vdb -format both -report urgReport10
+
+view_wave1_VCS:
+	verdi -ssf wave1.fsdb
+
+view_wave2_VCS:
+	verdi -ssf wave2.fsdb
+
+view_wave3_VCS:
+	verdi -ssf wave3.fsdb
+
+view_wave4_VCS:
+	verdi -ssf wave4.fsdb
+
+view_wave5_VCS:
+	verdi -ssf wave5.fsdb
+
+view_wave6_VCS:
+	verdi -ssf wave6.fsdb
+
+view_wave7_VCS:
+	verdi -ssf wave7.fsdb
+
+view_wave8_VCS:
+	verdi -ssf wave8.fsdb
+
+view_wave9_VCS:
+	verdi -ssf wave9.fsdb
+
+view_wave10_VCS:
+	verdi -ssf wave10.fsdb
+
+report_VCS:
+	urg -dir mem_cov1.vdb mem_cov2.vdb mem_cov3.vdb mem_cov4.vdb mem_cov5.vdb mem_cov6.vdb mem_cov7.vdb mem_cov8.vdb mem_cov9.vdb mem_cov10.vdb -dbname merged_dir/merged_test -format both -report urgReport
+
+regress_VCS: clean_VCS sv_cmp_VCS run_test_VCS run_test1_VCS run_test2_VCS run_test3_VCS run_test4_VCS run_test5_VCS run_test6_VCS run_test7_VCS run_test8_VCS run_test9_VCS report_VCS
+
+cov_VCS:
+	verdi -cov -covdir merged_dir.vdb
+
+clean_VCS:
+	rm -rf simv* csrc* *.tmp *.vpd *.vdb *.key *.log *hdrs.h urgReport* *.fsdb novas* verdi* dump*.tcl merged_dir* DVEfiles
+
+# ----------------------------- END of Definitions for Synopsys's VCS Specific Targets -------------------------------#
