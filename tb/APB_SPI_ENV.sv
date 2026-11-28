@@ -21,7 +21,7 @@ class APB_SPI_ENV extends uvm_env;
 	
 	APB_SPI_ENV_config apb_spi_env_config;		// Handle of APB_SPI_ENV_config
 	
-							// Declare the handle of scoreboard
+	APB_SPI_scoreboard sb;					// Declare the handle of scoreboard
 	
 	
 	extern function new (string name = "APB_SPI_ENV", uvm_component parent);
@@ -76,7 +76,13 @@ endclass
 			
 			end	
 		// After addi scoreboard create the object for scoreboard by first checking for has_scoreboard
-		
+		if(apb_spi_env_config.has_scoreboard)
+
+			begin
+				
+			sb = APB_SPI_scoreboard :: type_id :: create ("sb",this);
+
+			end
 	endfunction
 	
 	
@@ -92,7 +98,15 @@ endclass
 				
 				
 				// After adding scoreboard connect the scorebpard to the monitors of apb_agent and spi_agent
-				
+			if(apb_spi_env_config.has_scoreboard)
+
+				begin
+					
+					apb_agent.apb_mon.apb_mon_port.connect(sb.APB_fifo.analysis_export);
+
+					spi_agent.spi_mon.monitor_port.connect(sb.SPI_fifo.analysis_export);
+
+				end		
 	endfunction
 		
 		

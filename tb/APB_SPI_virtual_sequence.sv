@@ -69,7 +69,11 @@ endclass
 
 	task APB_SPI_virtual_sequence :: body();
 
-		$cast(APB_SPI_virtual_seqrh,m_sequencer)
+		if(!$cast(APB_SPI_virtual_seqrh,m_sequencer))
+
+                        begin
+                                `uvm_fatal(get_type_name(),"Not able to cast m_sequencer of APB_SPI_virtual_sequence to virtual sequencer ")
+                        end
 
 		APB_seqrh = APB_SPI_virtual_seqrh.apb_seqrh;
 	
@@ -89,7 +93,7 @@ class reset_vseq extends APB_SPI_virtual_sequence;
 endclass
 
 
-function reset_vseq :: new (string name = "APB_SPI_virtual_sequence");
+function reset_vseq :: new (string name = "reset_vseq");
 
                 super.new (name);
 
@@ -199,7 +203,7 @@ class cpol1cpha0lsb1_vseq extends APB_SPI_virtual_sequence;
 
 endclass
 
-        function cpol1cpha0lsb1_vseq :: new (string name = "cpo10cpha0lsb1_vseq");
+        function cpol1cpha0lsb1_vseq :: new (string name = "cpol1cpha0lsb1_vseq");
 
                 super.new (name);
 
@@ -239,17 +243,17 @@ class cpol1cpha1lsb1_vseq extends APB_SPI_virtual_sequence;
 
 endclass
 
-        function cpol1cpha1lsb1_vseq :: new (string name = "cpo10cpha0lsb1_vseq");
+        function cpol1cpha1lsb1_vseq :: new (string name = "cpol1cpha1lsb1_vseq");
 
                 super.new (name);
 
         endfunction
 
-        task cpol1cpha0lsb1_vseq :: body ();
+        task cpol1cpha1lsb1_vseq :: body ();
 
                 super.body();
 
-                cpol1cpha0lsb1_seqs = cpol1cpha0lsb1 :: type_id :: create ("cpol1cpha0lsb1_seqs");
+                cpol1cpha1lsb1_seqs = cpol1cpha1lsb1 :: type_id :: create ("cpol1cpha0lsb1_seqs");
 
                 SPI_seqh = SPI_sequence1 :: type_id :: create ("SPI_seqh");
 
@@ -277,7 +281,7 @@ class cpol0cpha0lsb0_vseq extends APB_SPI_virtual_sequence;
 
 endclass
 
-        function cpol0cpha0lsb0_vseq :: new (string name = "cpo10cpha0lsb0_vseq");
+        function cpol0cpha0lsb0_vseq :: new (string name = "cpol0cpha0lsb0_vseq");
 
                 super.new (name);
 
@@ -373,7 +377,7 @@ endclass
                 APB_rdh = APB_read :: type_id :: create ("APB_rdh");
 
 
-                cpol0cpha1lsb0_seqs.start(APB_seqrh);
+                cpol1cpha0lsb0_seqs.start(APB_seqrh);
 
                 SPI_seqh.start(SPI_seqrh);
 

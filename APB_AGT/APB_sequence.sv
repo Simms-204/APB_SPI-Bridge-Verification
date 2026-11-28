@@ -941,12 +941,12 @@ class APB_read extends APB_sequence;
 endclass
 
 
-	function cpol0cpha0lsb0 :: new (string name = "APB_read");
+	function APB_read :: new (string name = "APB_read");
 		super.new (name);
 	endfunction
 
 
-	task cpol0cpha0lsb0 :: body ();
+	task APB_read :: body ();
 		super.body();
 		
 		repeat(1)
@@ -956,7 +956,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1; PADDR_I == 3'b101; PWRITE_I ==1'b1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1; PADDR_I == 3'b101; PWRITE_I ==1'b0 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The read sequence for address 101 %s",req.sprint()),UVM_LOW)
 		
