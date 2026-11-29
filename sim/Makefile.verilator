@@ -1,0 +1,224 @@
+# ============================================================
+# Verilator Makefile for UVM Testbench - APB to SPI Bridge
+# ============================================================
+# Run this Makefile from the sim/ directory:
+#     make -f Makefile.verilator <target>
+# (or:  ln -s Makefile.verilator Makefile   and just use  make <target>)
+#
+# One build (obj_dir/Vtop) is shared by every test; the test is
+# chosen at run time with +UVM_TESTNAME.
+
+VERILATOR = verilator
+
+# keep the simulator exit status when piping into tee
+SHELL = /bin/bash
+.SHELLFLAGS = -o pipefail -c
+
+# Project root = directory above sim/
+PROJECT_ROOT = $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+
+# UVM installation (same one used in verilator_uvm_test).
+# Plain '=' on purpose: a UVM_HOME exported in your shell (e.g. pointing to
+# ~/uvm-verilator) is ignored. Override on the command line if needed:
+#   make -f Makefile.verilator build UVM_HOME=/path/to/uvm/src
+UVM_HOME = $(HOME)/uvm/1800.2-2020.3.2/src
+
+# Seed for the random stimulus (override: make ... SEED=1234)
+SEED ?= $(shell date +%s)
+
+# ------------------------------------------------------------
+# Include directories
+# ------------------------------------------------------------
+INC = \
+	+incdir+$(UVM_HOME) \
+	+incdir+$(PROJECT_ROOT)/tb \
+	+incdir+$(PROJECT_ROOT)/APB_AGT \
+	+incdir+$(PROJECT_ROOT)/SPI_AGT \
+	+incdir+$(PROJECT_ROOT)/rtl
+
+# ------------------------------------------------------------
+# Compile-time definitions
+# ------------------------------------------------------------
+DEFINES = \
+	+define+UVM_NO_DPI
+
+# ------------------------------------------------------------
+# Source files (order matters: UVM, interfaces, DUT, package, top)
+# Some paths contain spaces, so every file is quoted.
+# ------------------------------------------------------------
+UVM_SRC = $(UVM_HOME)/uvm_pkg.sv
+
+RTL_IF  = \
+	"$(PROJECT_ROOT)/rtl/APB_interface.sv" \
+	"$(PROJECT_ROOT)/rtl/SPI_interface.sv"
+
+RTL     = \
+	"$(PROJECT_ROOT)/tb/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v" \
+	"$(PROJECT_ROOT)/tb/APB_Project/SPI_Slave_Select_Block/rtl/SPI_Slave_select.v" \
+	"$(PROJECT_ROOT)/tb/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v" \
+	"$(PROJECT_ROOT)/tb/APB_Project/SPI_APB_Slave Interface/rtl/SPI_APB_SLAVE.v" \
+	"$(PROJECT_ROOT)/tb/APB_Project/top block/top_module.v"
+
+SVTB2   = "$(PROJECT_ROOT)/tb/APB_SPI_pkg.sv"
+SVTB1   = "$(PROJECT_ROOT)/tb/top.sv"
+
+# test names (class names in tb/APB_SPI_test.sv)
+TEST0 = reset_test
+TEST1 = cpol0cpha0lsb1_test
+TEST2 = cpol0cpha0lsb0_test
+TEST3 = cpol0cpha1lsb1_test
+TEST4 = cpol0cpha1lsb0_test
+TEST5 = cpol1cpha0lsb1_test
+TEST6 = cpol1cpha0lsb0_test
+TEST7 = cpol1cpha1lsb1_test
+TEST8 = cpol1cpha1lsb0_test
+TEST9 = low_power_mode_test
+
+# ------------------------------------------------------------
+# Verilator options
+# ------------------------------------------------------------
+VERILATOR_FLAGS = \
+	-Wno-fatal \
+	-Wno-TIMESCALEMOD \
+	--timing \
+	--coverage \
+	--top-module top \
+	-j $(shell nproc)
+
+# ------------------------------------------------------------
+# Log / coverage directories and files
+# ------------------------------------------------------------
+LOG_DIR      = $(PROJECT_ROOT)/sim/logs
+COVERAGE_DIR = $(PROJECT_ROOT)/sim/coverage
+MERGED_COV   = $(COVERAGE_DIR)/merged.dat
+ANNOTATED_DIR = $(COVERAGE_DIR)/annotated
+SUMMARY_FILE = $(COVERAGE_DIR)/coverage_summary.txt
+
+.PHONY: help lint build run_test run_test1 run_test2 run_test3 run_test4 run_test5 run_test6 run_test7 run_test8 run_test9 regress report cov clean
+
+# ============================================================
+# Help
+# ============================================================
+
+help:
+	@echo "APB-SPI Verilator UVM - run 'make -f Makefile.verilator <target>' from sim/"
+	@echo ""
+	@echo "  clean      remove obj_dir/, logs/ and coverage/"
+	@echo "  lint       Verilator lint/checks only"
+	@echo "  build      build DUT + UVM testbench (coverage enabled)"
+	@echo "  run_test     build and run reset_test"
+	@echo "  run_test1    run cpol0cpha0lsb1_test"
+	@echo "  run_test2    run cpol0cpha0lsb0_test"
+	@echo "  run_test3    run cpol0cpha1lsb1_test"
+	@echo "  run_test4    run cpol0cpha1lsb0_test"
+	@echo "  run_test5    run cpol1cpha0lsb1_test"
+	@echo "  run_test6    run cpol1cpha0lsb0_test"
+	@echo "  run_test7    run cpol1cpha1lsb1_test"
+	@echo "  run_test8    run cpol1cpha1lsb0_test"
+	@echo "  run_test9    run low_power_mode_test"
+	@echo "  regress    build and run all testcases, then merge coverage"
+	@echo "  report     merge coverage of all tests and annotate it"
+	@echo "  cov        print the coverage summary"
+	@echo "  (override with SEED=<n> and UVM_HOME=<path>)"
+
+# ============================================================
+# Lint
+# ============================================================
+
+lint:
+	$(VERILATOR) $(VERILATOR_FLAGS) --lint-only \
+		$(INC) $(DEFINES) \
+		$(UVM_SRC) $(RTL_IF) $(RTL) $(SVTB2) $(SVTB1)
+
+# ============================================================
+# Build
+# ============================================================
+
+build:
+	$(VERILATOR) $(VERILATOR_FLAGS) --binary \
+		$(INC) $(DEFINES) \
+		$(UVM_SRC) $(RTL_IF) $(RTL) $(SVTB2) $(SVTB1)
+
+# ============================================================
+# Run tests (one binary, test selected with +UVM_TESTNAME)
+# Each test writes its own log and its own coverage .dat file
+# ============================================================
+
+run_test: build
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST0) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov1.dat 2>&1 | tee $(LOG_DIR)/test1.log
+
+run_test1:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST1) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov2.dat 2>&1 | tee $(LOG_DIR)/test2.log
+
+run_test2:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST2) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov3.dat 2>&1 | tee $(LOG_DIR)/test3.log
+
+run_test3:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST3) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov4.dat 2>&1 | tee $(LOG_DIR)/test4.log
+
+run_test4:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST4) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov5.dat 2>&1 | tee $(LOG_DIR)/test5.log
+
+run_test5:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST5) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov6.dat 2>&1 | tee $(LOG_DIR)/test6.log
+
+run_test6:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST6) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov7.dat 2>&1 | tee $(LOG_DIR)/test7.log
+
+run_test7:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST7) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov8.dat 2>&1 | tee $(LOG_DIR)/test8.log
+
+run_test8:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST8) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov9.dat 2>&1 | tee $(LOG_DIR)/test9.log
+
+run_test9:
+	@mkdir -p $(LOG_DIR) $(COVERAGE_DIR)
+	./obj_dir/Vtop +UVM_TESTNAME=$(TEST9) +verilator+seed+$(SEED) +verilator+rand+reset+2 \
+		+verilator+coverage+file+$(COVERAGE_DIR)/cov10.dat 2>&1 | tee $(LOG_DIR)/test10.log
+
+# ============================================================
+# Coverage report (merges whichever .dat files exist)
+# ============================================================
+
+report:
+	@mkdir -p $(COVERAGE_DIR)
+	verilator_coverage --write $(MERGED_COV) $(wildcard $(COVERAGE_DIR)/cov1.dat $(COVERAGE_DIR)/cov2.dat $(COVERAGE_DIR)/cov3.dat $(COVERAGE_DIR)/cov4.dat $(COVERAGE_DIR)/cov5.dat $(COVERAGE_DIR)/cov6.dat $(COVERAGE_DIR)/cov7.dat $(COVERAGE_DIR)/cov8.dat $(COVERAGE_DIR)/cov9.dat $(COVERAGE_DIR)/cov10.dat)
+	rm -rf $(ANNOTATED_DIR)
+	mkdir -p $(ANNOTATED_DIR)
+	verilator_coverage --annotate $(ANNOTATED_DIR) $(MERGED_COV) > $(SUMMARY_FILE)
+
+cov:
+	@cat $(SUMMARY_FILE)
+	@echo "Annotated source: $(ANNOTATED_DIR)"
+
+# ============================================================
+# Full regression: all tests, one merged coverage report
+# ============================================================
+
+regress: clean build run_test run_test1 run_test2 run_test3 run_test4 run_test5 run_test6 run_test7 run_test8 run_test9 report cov
+
+# ============================================================
+# Clean
+# ============================================================
+
+clean:
+	rm -rf obj_dir $(LOG_DIR) $(COVERAGE_DIR)
+

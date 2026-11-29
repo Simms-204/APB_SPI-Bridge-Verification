@@ -18,7 +18,7 @@ class APB_monitor extends uvm_monitor;
 
 	APB_txn txn; // Object for monitoring the APB_txn coming from the interface
 
-	uvm_analysis_port #(APB_txn) apb_mon_port // analysis port for APB_monitor
+	uvm_analysis_port #(APB_txn) apb_mon_port; // analysis port for APB_monitor
 	
 	extern function new(string name = "APB_monitor", uvm_component parent);
 	
