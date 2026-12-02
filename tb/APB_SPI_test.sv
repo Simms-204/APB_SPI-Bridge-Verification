@@ -27,6 +27,8 @@ class APB_SPI_test extends uvm_test;
 	
 	bit has_virtualsequencer = 1;
 
+	bit has_scoreboard = 1;
+
 	bit [7:0] ctrl;
 
 	bit reset_case;
@@ -97,6 +99,7 @@ function APB_SPI_test :: config_protocol();
 		apb_spi_env_config.has_apbagent = has_apbagent;
   		apb_spi_env_config.has_spiagent = has_spiagent;
   		apb_spi_env_config.has_virtualsequencer = has_virtualsequencer;
+		apb_spi_env_config.has_scoreboard = has_scoreboard;
 		
 		uvm_config_db #(APB_SPI_ENV_config) :: set (this,"*","APB_SPI_ENV_config",apb_spi_env_config);
 endfunction
@@ -133,13 +136,15 @@ endclass
 
 	function void reset_test :: build_phase (uvm_phase phase);
 
+		super.build_phase(phase);
+
 		ctrl = 8'b1111_1111;
 
-		reset_test_bit = 1'b1;
+		reset_case = 1'b1;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
 
-	uvm_config_db #(bit) :: set (this,"*","bit_case",reset_case);
+	uvm_config_db #(bit) :: set (this,"*","reset_case",reset_case);
 
 
 	endfunction
@@ -181,6 +186,8 @@ endclass
 	endfunction
 
 	function void cpol0cpha0lsb1_test :: build_phase (uvm_phase phase);
+
+		super.build_phase(phase);
 
 		ctrl = 8'b1111_0011;
 
@@ -229,6 +236,8 @@ endclass
 	endfunction
 
 	function void cpol0cpha0lsb0_test :: build_phase (uvm_phase phase);
+
+		super.build_phase(phase);
 
 		ctrl = 8'b1111_0010;
 
@@ -280,6 +289,8 @@ endclass
 
 	function void cpol0cpha1lsb1_test :: build_phase (uvm_phase phase);
 
+		super.build_phase(phase);
+
 		ctrl = 8'b1111_0111;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
@@ -329,6 +340,8 @@ endclass
 
 	function void cpol0cpha1lsb0_test :: build_phase (uvm_phase phase);
 
+		super.build_phase(phase);
+
 		ctrl = 8'b1111_0110;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
@@ -376,6 +389,8 @@ endclass
 
 	function void cpol1cpha0lsb1_test :: build_phase (uvm_phase phase);
 
+		super.build_phase(phase);
+
 		ctrl = 8'b1111_1011;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
@@ -422,6 +437,8 @@ endclass
 	endfunction
 
 	function void cpol1cpha0lsb0_test :: build_phase (uvm_phase phase);
+
+		super.build_phase(phase);
 
 		ctrl = 8'b1111_1010;
 
@@ -472,6 +489,8 @@ endclass
 
 	function void cpol1cpha1lsb1_test :: build_phase (uvm_phase phase);
 
+		super.build_phase(phase);
+
 		ctrl = 8'b1111_1111;
 
 	uvm_config_db #(bit [7:0]):: set (this,"*","bit[7:0]",ctrl);
@@ -518,6 +537,8 @@ endclass
 	endfunction
 
 	function void cpol1cpha1lsb0_test :: build_phase (uvm_phase phase);
+
+		super.build_phase(phase);
 
 		ctrl = 8'b1111_1110;
 
@@ -566,6 +587,8 @@ endclass
 	endfunction
 
 	function void low_power_mode_test :: build_phase (uvm_phase phase);
+
+		super.build_phase(phase);
 
 		ctrl = 8'b1011_0010;
 

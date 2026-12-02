@@ -117,7 +117,7 @@ endclass
 
 			begin
 		
-				txn.PWDATA  = vif.mon_cb.PWDATA;
+				txn.PWDATA_I  = vif.mon_cb.PWDATA_I;
 
 			end
 		
@@ -125,11 +125,11 @@ endclass
 
 			begin
 	
-			txn.PRDATA  = vif.mon_cb.PRDATA;
+			txn.PRDATA_O  = vif.mon_cb.PRDATA_O;
 
 			end
 
-		`uvm_info(get_type_name(),$sformatf("the transaction which is monitored is as follows %s"txn.sprint()),UVM_LOW)
+		`uvm_info(get_type_name(),$sformatf("the transaction which is monitored is as follows %s",txn.sprint()),UVM_LOW)
 
 		apb_mon_port.write(txn);
 

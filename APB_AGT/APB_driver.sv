@@ -98,10 +98,14 @@ endclass
 	endtask
 
 	task APB_driver :: send_to_dut (APB_txn txn);
+
+	`uvm_info("APB_DRIVER","This is IDLE_STATE",UVM_LOW)
 	
 		@(vif.drv_cb);
 
-		vif.drv_cb.PRESET_N <= 1'b1;
+		`uvm_info("APB_DRIVER","This is SETUP_STATE",UVM_LOW)
+
+		vif.drv_cb.PRESET_N <= txn.PRESET_N;
 		
 		vif.drv_cb.PSEL_I <= 1'b1;
 		
@@ -119,22 +123,48 @@ endclass
 
 			end
 
-		`uvm_info(get_full_name(),$sformatf("The transaction is sent to DUT in setup phase %s",txn.sprint()),UVM_LOW)
+		/*`uvm_info(get_full_name(),$sformatf("The transaction is sent to DUT in setup phase *****\n
+											 PRESET_N = %s \n PSEL_I = %s \n PENABLE_I = %s
+											 \n PADDR_I = %s \n PWRITE_I = %s \n PWDATA_I = %s",vif.drv_cb.sprint()),UVM_LOW)*/
+	/*	`uvm_info("DRV", $sformatf(" The Driver is in setup phase and the values are\n%s\n%-10s : %0d'b%0b\n%-10s : %0d'h%0h\n%-10s : %0d'b%0b\n%-10s : 
+		%0d'b%0b\n%-10s : %0d'b%0b\n%-10s : %0d'h%0h\n%-10s : %0d'h%0h\n%-10s : %0d'b%0b\n%s",
+          "--------------------------------",
+          "PRESET_N",  1, vif.drv_cb.PRESET_N,
+          "PADDR_I",   3, vif.drv_cb.PADDR_I,
+          "PSEL_I",    1, vif.drv_cb.PSEL_I,
+          "PENABLE_I", 1, vif.drv_cb.PENABLE_I,
+          "PWRITE_I",  1, vif.drv_cb.PWRITE_I,
+          "PWDATA_I",  8, vif.drv_cb.PWDATA_I,
+          "PRDATA_O",  8, vif.drv_cb.PRDATA_O,
+          "PREADY_O",  1, vif.drv_cb.PREADY_O,
+          "--------------------------------"), UVM_LOW)		*/						
 		
 		@(vif.drv_cb);
+
+		`uvm_info("APB_DRIVER","This is ENABLE_STATE",UVM_LOW)
 		
 		vif.drv_cb.PENABLE_I <= 1'b1;
 
-		`uvm_info(get_full_name(),$sformatf("The FSM is in enable phase %s",txn.sprint()),UVM_LOW)
-		
+//		`uvm_info(get_full_name(),$sformatf("The FSM is in enable phase %s",txn.sprint()),UVM_LOW)
+	/*		`uvm_info("DRV", $sformatf(" The Driver is in enable phase and the values are\n%s\n%-10s : %0d'b%0b\n%-10s : %0d'h%0h\n%-10s : %0d'b%0b\n%-10s : %0d'b%0b\n%-10s : %0d'b%0b\n%-10s : %0d'h%0h\n%-10s : %0d'h%0h\n%-10s : %0d'b%0b\n%s",
+          "--------------------------------",
+          "PRESET_N",  1, vif.drv_cb.PRESET_N,
+          "PADDR_I",   3, vif.drv_cb.PADDR_I,
+          "PSEL_I",    1, vif.drv_cb.PSEL_I,
+          "PENABLE_I", 1, vif.drv_cb.PENABLE_I,
+          "PWRITE_I",  1, vif.drv_cb.PWRITE_I,
+          "PWDATA_I",  8, vif.drv_cb.PWDATA_I,
+          "PRDATA_O",  8, vif.drv_cb.PRDATA_O,
+          "PREADY_O",  1, vif.drv_cb.PREADY_O,
+          "--------------------------------"), UVM_LOW)*/
 		wait(vif.drv_cb.PREADY_O)
 		
 		if(txn.PWRITE_I == 0)
 
 		begin
-			txn.PRDATA <= vif.drv_cb.PRDATA;
+			txn.PRDATA_O = vif.drv_cb.PRDATA_O;
 
-			`uvm_info(get_full_name(),$sformatf("The data read from the PRDATA is %b",txn.PRDATA),UVM_LOW)
+			`uvm_info(get_full_name(),$sformatf("The data read from the PRDATA is %b",txn.PRDATA_O),UVM_LOW)
 		end
 
 
@@ -172,4 +202,4 @@ endclass
 		
 		
 						
-	endtask
+	

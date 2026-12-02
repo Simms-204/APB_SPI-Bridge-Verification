@@ -23,6 +23,7 @@ interface SPI_interface(input bit clk);
 		input miso_o;
 		input ss_i;
 		input spi_intr_rqst_i;
+		input sclk;
 	endclocking
 	
 	modport DRV_MP (clocking drv_cb);

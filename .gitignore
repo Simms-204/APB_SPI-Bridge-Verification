@@ -1,0 +1,34 @@
+# Verilator build output
+obj_dir/
+*.o
+*.d
+*.a
+*.gch
+
+# Icarus
+*.vvp
+
+# Waveforms
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.wlf
+
+# Simulation logs and coverage
+sim/logs/
+sim/coverage/
+*.ucdb
+coverage.dat
+
+# Questa / VCS / Verdi leftovers
+work/
+transcript
+simv
+simv.daidir/
+csrc/
+ucli.key
+vc_hdrs.h
+DVEfiles/
+verdiLog/
+novas*

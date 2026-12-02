@@ -53,11 +53,11 @@ RTL_IF  = \
 	"$(PROJECT_ROOT)/rtl/SPI_interface.sv"
 
 RTL     = \
-	"$(PROJECT_ROOT)/tb/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v" \
-	"$(PROJECT_ROOT)/tb/APB_Project/SPI_Slave_Select_Block/rtl/SPI_Slave_select.v" \
-	"$(PROJECT_ROOT)/tb/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v" \
-	"$(PROJECT_ROOT)/tb/APB_Project/SPI_APB_Slave Interface/rtl/SPI_APB_SLAVE.v" \
-	"$(PROJECT_ROOT)/tb/APB_Project/top block/top_module.v"
+	"$(PROJECT_ROOT)/rtl/Baud_Generator.v" \
+	"$(PROJECT_ROOT)/rtl/SPI_Slave_select.v" \
+	"$(PROJECT_ROOT)/rtl/SPI_SHIFTER.v" \
+	"$(PROJECT_ROOT)/rtl/SPI_APB_SLAVE.v" \
+	"$(PROJECT_ROOT)/rtl/top_module.v"
 
 SVTB2   = "$(PROJECT_ROOT)/tb/APB_SPI_pkg.sv"
 SVTB1   = "$(PROJECT_ROOT)/tb/top.sv"

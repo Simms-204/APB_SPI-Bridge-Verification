@@ -41,11 +41,11 @@ wire w7,w8,w9,w10,w11;/*mstr_o = w7,cpol_o = w8 cpha_o = w9 lsbfe_o = w10 spiswa
 wire [2:0]w12,w13;  /*sppr_o = [2:0]w12 ,spr_o = [2:0]w13*/
 wire w14;// send_data_o = w14
 wire[7:0]w15;//data_mosi ,mosi_data_o = w15
-wire w16;//wire 16 = spi_mode_o
+wire [1:0]w16;//wire 16 = spi_mode_o
 wire [11:0]baudratedivisor;// baudrate divisor
 wire [7:0]data_miso_o;//data_miso_o
 
-baud_rate_generator B1 (.ss(ss_o),
+/*Baud_Generator B1 (.ss(ss_o),
            .cpha(w9),
            .spiswai(w11),
            .spimode(w16),
@@ -59,7 +59,22 @@ baud_rate_generator B1 (.ss(ss_o),
            .misorrclk(w2),
            .mosirclk(w3),
            .mosirrclk(w4),
-           .baudratedivisor(baudratedivisor));
+           .baudratedivisor(baudratedivisor));*/
+Baud_Generator B1 (.pclk(PCLK),
+           .preset_n(PRESET_N),
+           .spi_mode_i(w16),
+           .spiswai(w11),
+           .sppr_i(w12),
+           .spr_i(w13),
+           .cpol(w8),
+           .cphase(w9),
+           .ss_i(ss_o),
+           .sclk(SCLK),
+           .miso_receive_sclk_o(w1),
+           .miso_receive_sclk0_o(w2),
+           .mosi_send_sclk_o(w3),
+           .mosi_send_sclk0_o(w4),
+           .Baudratedivisor(baudratedivisor));
 
 SPI_Slave_select B3(
                 .pclk(PCLK),
@@ -79,7 +94,7 @@ SPI_SHIFTER B2 (.PCLK(PCLK),
                 .send_data_i(w14),
                 .lsbfe_i(w10),
                 .cpha(w9),
-		 .cpol(w8),
+		        .cpol(w8),
                  .miso_receive_sclk_i(w1),
                  .miso_receive_sclk0_i(w2),
                  .mosi_send_sclk_i(w3),

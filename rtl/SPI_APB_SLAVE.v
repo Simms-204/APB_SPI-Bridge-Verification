@@ -23,7 +23,7 @@ module SPI_APB_SLAVE(input PCLK,
                          output PSLVERR_o,
                          output reg send_data_o,
                          output reg [7:0]mosi_data_o,
-                         output spi_mode_o
+                         output reg[1:0]spi_mode_o
                          );
         //DATA width and ADDRESS width constants
         //'define SPI_APB_DATA_WIDTH 8
@@ -34,7 +34,8 @@ module SPI_APB_SLAVE(input PCLK,
         reg [1:0]STATE,NEXTSTATE;
 
         // SPI state registers
-        reg [1:0]SPI_MODE_O,NEXT_MODE;
+        //reg [1:0]spi_mode_o
+        reg [1:0]NEXT_MODE;
 
         // CONTROL BUS 1
         reg [7:0]SPI_CR_1;
@@ -129,9 +130,9 @@ module SPI_APB_SLAVE(input PCLK,
         always@(posedge PCLK,negedge PRESET_N)
                 begin
                 if(!PRESET_N)
-                SPI_MODE_O <=  spi_run;
+                spi_mode_o <=  spi_run;
                 else
-                SPI_MODE_O <= NEXT_MODE;
+                spi_mode_o <= NEXT_MODE;
                 end
 
         // COMBINATIONAL BLOCK FOR SPI FSM
@@ -139,7 +140,7 @@ module SPI_APB_SLAVE(input PCLK,
         always@(*)
                 begin
                 NEXT_MODE <= spi_run;
-                case(SPI_MODE_O)
+                case(spi_mode_o)
                 spi_run :
                           begin
                           if(!spe)
@@ -196,9 +197,17 @@ always@(*)
         else
                 rd_enb = 1'b0;
         end
-always@(*)
-       begin
-        if(wr_enb)
+always@(posedge PCLK,negedge PRESET_N)
+        begin
+        if(!PRESET_N)
+        begin
+                SPI_CR_1 <= 8'b00000100;
+                SPI_CR_2 <= 8'b00000000;
+                SPI_SR =  8'b00100000;
+                SPI_BR <= 8'b00000000;
+        end
+       
+        else if(wr_enb)
                 begin
                 case(PADDR_i)
                 3'b000:SPI_CR_1 = PWDATA_i;
@@ -218,9 +227,13 @@ always@(*)
                 SPI_BR = SPI_BR;
                 end
         end
-always@(*)
+always@(posedge PCLK,negedge PRESET_N)
         begin
-        if(rd_enb)
+        if(!PRESET_N)
+                begin
+                PRDATA_o = 0;
+                end
+        else if(rd_enb)
                 begin
                 case(PADDR_i)
                 3'b000:PRDATA_o = SPI_CR_1;
@@ -262,7 +275,7 @@ assign spr_o[0] = SPI_BR[0];
 
 
 // write modf logic later// STATUS REGISTER ASSIGNMENT
-assign modf = ((~ss_i) & (mstr_o) & (modfen) & (~ssoe));
+assign modf = ((~ss_i) & (mstr_o) & (modfen) & (ssoe));
 
 // SPI INTERRUPT REQUEST ASSIGNMENT
 assign spi_interrupt_request_o = (!spie & !sptie)?1'b0:
@@ -283,28 +296,31 @@ end
 always@(posedge PCLK,negedge PRESET_N)
         begin
         if(!PRESET_N)
-                send_data_o = 0;
+                send_data_o <= 0;
 
         else
                 begin
-                        if(wr_enb)
-                        send_data_o <= send_data_o;
+                       // if(wr_enb)
+                        //send_data_o <= send_data_o;
 
-                        else
+                        //else
+                              //  begin
+                                if((SPI_DR == PWDATA_i) && (SPI_DR!=miso_data_i) && ((spi_mode_o == spi_run) ||(spi_mode_o == spi_wait)) )
                                 begin
-                                if((SPI_DR == PWDATA_i) && (SPI_DR!==miso_data_i) && ((SPI_MODE_O == spi_run) ||(SPI_MODE_O == spi_wait)) )
-
-                                        send_data_o <= 1'b1;
+                                    $display("Send data set to 1");
+                                        send_data_o <= 1'b1;       
+                                end
+                             
 
                                 else
                                         begin
-                                                if((SPI_MODE_O == spi_run) &&(SPI_MODE_O == spi_wait) && (receive_data_i== 1'b1))
+                                                //if((spi_mode_o == spi_run) &&(spi_mode_o == spi_wait) && (receive_data_i== 1'b1))
+                                                  //      send_data_o <= 1'b0;
+                                                //else
                                                         send_data_o <= 1'b0;
-                                                else
-                                                        send_data_o <= 1'b1;
                                         end
-                                end
                 end
+                //end
 
 
 
@@ -318,18 +334,18 @@ always@(posedge PCLK,negedge PRESET_N)
 
         else
                 begin
-                        if(!wr_enb)
+                        //if(!wr_enb)
 
-                                begin
-                                        if((SPI_DR == PWDATA_i) && (SPI_DR!==miso_data_i) && ((SPI_MODE_O == spi_run)||(SPI_MODE_O == spi_wait)) )
+                                //begin
+                                        if((SPI_DR == PWDATA_i) && (SPI_DR!==miso_data_i) && ((spi_mode_o == spi_run)||(spi_mode_o == spi_wait)) )
                                                  mosi_data_o <= SPI_DR;
                                         else
                                                  mosi_data_o <= mosi_data_o;
-                                end
                 end
-
-
         end
+
+
+        //end
 
 
 
@@ -339,11 +355,11 @@ always@(posedge PCLK,negedge PRESET_N)
                         begin
                         SPI_DR <= 0;
 
-                SPI_CR_1 =8'b00000100;
+               /* SPI_CR_1 =8'b00000100;
                 SPI_CR_2 =8'b00000000;
                 SPI_BR =  8'b00000000;
                 SPI_SR =  8'b00100000;
-                SPI_DR =  8'b00000000;
+                SPI_DR =  8'b00000000;*/
                 PRDATA_o = 0;
 		
                 end
@@ -358,20 +374,25 @@ always@(posedge PCLK,negedge PRESET_N)
                                 end
                        // else
                                 //begin
-                                /*if(SPI_DR == PWDATA_i && SPI_DR !== miso_data_i && (SPI_MODE_O == spi_run || SPI_MODE_O == spi_wait))
+                                /*if(SPI_DR == PWDATA_i && SPI_DR !== miso_data_i && (spi_mode_o == spi_run || spi_mode_o == spi_wait))
 
                                         SPI_DR <= 0;*/
-
-
                         else
                                 begin
-                                        if((SPI_MODE_O == spi_run || SPI_MODE_O == spi_wait) && (receive_data_i == 1))
+                                        if( ( ( spi_mode_o == spi_run ) || ( spi_mode_o == spi_wait ) ) && ( SPI_DR != miso_data_i ) && ( SPI_DR == PWDATA_i ) )
+  			                        begin
+  				                        SPI_DR <= 8'b0000_0000; 
+  			                        end
+
+                                        else
+                                                begin
+                                        if((spi_mode_o == spi_run || spi_mode_o == spi_wait) && (receive_data_i == 1))
                                                 SPI_DR <= miso_data_i;
                                         else
                                                 SPI_DR <= SPI_DR;
+                                                 end
                                 end
-                                //end
-                end
+                        end
         end
 
 

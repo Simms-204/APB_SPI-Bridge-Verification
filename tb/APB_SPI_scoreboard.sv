@@ -23,9 +23,9 @@ class APB_SPI_scoreboard extends uvm_scoreboard;
 
      SPI_txn SPI_txn_h;	// Handle for SPI transaction class
 
-     APB_cov APB_cov_h;	// Handle for APB coverage class
+     APB_txn APB_cov_h;	// Handle for APB coverage class
 
-     SPI_cov SPI_cov_h;	// Handle for SPI coverage class
+     SPI_txn SPI_cov_h;	// Handle for SPI coverage class
 
     bit reset_case;
 
@@ -40,6 +40,10 @@ class APB_SPI_scoreboard extends uvm_scoreboard;
     bit [7:0] baud_rate_reg;
 
     bit [7:0] data_reg;
+
+    int success_count_miso;
+
+    int success_count_mosi;
 
     extern function new (string name = "APB_SPI_scoreboard", uvm_component parent = null);
 
@@ -109,9 +113,13 @@ function APB_SPI_scoreboard :: new (string name = "APB_SPI_scoreboard", uvm_comp
 
     SPI_fifo = new("SPI_fifo", this);
 
-    APB_cov_h = new("APB_cov_h", this);
+    APB_cov_h = new("APB_cov_h");
 
-    SPI_cov_h = new("SPI_cov_h", this);
+    SPI_cov_h = new("SPI_cov_h");
+
+    write_cov = new();
+
+    read_cov  = new();
 
 endfunction
 
@@ -126,11 +134,19 @@ function void APB_SPI_scoreboard :: build_phase (uvm_phase phase);
 
     if(!uvm_config_db #(bit)::get(this,"","reset_case",reset_case))
 
-        `uvm_fatal("APB_SPI_SCOREBOARD", "No reset_case found")
+        `uvm_info("APB_SPI_SCOREBOARD", "No reset_case found", UVM_LOW)
+    
+    else
+
+        `uvm_info("APB_SPI_SCOREBOARD", " reset_case found", UVM_LOW)
 
     if(!uvm_config_db #(bit)::get(this,"","low_pwr_case",low_pwr_case))
 
-        `uvm_fatal("APB_SPI_SCOREBOARD", "No low_pwr_case found")
+        `uvm_info("APB_SPI_SCOREBOARD", "No low_pwr_case found",UVM_LOW)
+
+    else
+    
+        `uvm_info("APB_SPI_SCOREBOARD", " low_pwr_case found", UVM_LOW)
 
 endfunction
 
@@ -184,15 +200,19 @@ task APB_SPI_scoreboard :: compare_data();
 
         wait(SPI_txn_h != null);
 
+        $display("the transactions got from APB and SPI are \n APB_txn \n %s \n\n SPI_txn \n %s",APB_txn_h.sprint(),SPI_txn_h.sprint());
+
         if( APB_txn_h.PWRITE_I && APB_txn_h.PADDR_I == 3'b101 ) 
 	        
             begin
 		
-        if( APB_txn_h.PWDATA_I == SPI_txn_h.mosi ) 
+        if( APB_txn_h.PWDATA_I == SPI_txn_h.mosi_i ) 
 		
             begin
-			
-                `uvm_info( get_type_name(), "write operation success", UVM_LOW )
+                
+                success_count_mosi ++;
+                
+                `uvm_info( get_type_name(),$sformatf( "write operation success\n success_count_mosi is %d ",success_count_mosi), UVM_LOW )
 		
             end
 		
@@ -269,7 +289,10 @@ task APB_SPI_scoreboard :: compare_data_1();
 
             begin
 
+                
                 `uvm_info( get_type_name(), "low power mode test case is success", UVM_LOW )
+
+                
 
             end
 
@@ -292,11 +315,14 @@ task APB_SPI_scoreboard :: compare_data_1();
 
                         wait (SPI_txn_h != null);
 
-                        if( APB_txn_h.PRDATA_O == SPI_txn_h.miso ) 
+                        if( APB_txn_h.PRDATA_O == SPI_txn_h.miso_o ) 
                         
                             begin
                             
-                                `uvm_info( get_type_name(), "read operation success", UVM_LOW )
+                                success_count_miso ++;
+
+
+                                `uvm_info( get_type_name(),$sformatf( "read operation success , \nsuccess_count_miso is %d",success_count_miso), UVM_LOW )
                             
                             end
                         

@@ -33,7 +33,7 @@ class SPI_driver extends uvm_driver#(SPI_txn);
 
 	extern task run_phase(uvm_phase phase);
 
-	extern task send_data_dut(APB_txn txn);	
+	extern task send_data_dut(SPI_txn txn);	
 
 endclass
 
@@ -75,26 +75,32 @@ endclass
 	endfunction
 	
 	task SPI_driver :: run_phase(uvm_phase phase);
-		
-		seq_item_port.get_next_item(req);
-						
-		send_data_dut(req);
 
-		seq_item_port.item_done();
+		forever 
+
+			begin
+		
+			seq_item_port.get_next_item(req);
+						
+			send_data_dut(req);
+
+			seq_item_port.item_done();
+
+			end
 
 	endtask
 
-	task SPI_driver :: send_data_dut(APB_txn txn);
+	task SPI_driver :: send_data_dut(SPI_txn txn);
 
 		`uvm_info(get_type_name(), " IN SPI_DRIVER",UVM_MEDIUM)
 		
-		wait(vif.drv_cb.ss == 0) // waits for the slave select to go low
+		wait(vif.drv_cb.ss_i == 0); // waits for the slave select to go low
 
 		if(!cpha)
 			
 			begin
 				
-				vif.drv_cb.miso <= txn.miso[(lsbfe)? 1:7];
+				vif.drv_cb.miso_o <= txn.miso_o[(lsbfe)? 1:7];
 			
 			end
 
@@ -103,17 +109,17 @@ endclass
 			begin
 				if( cpol ^ cpha )
 					begin
-						@(posedge vif.drv_cb.sclk)
+						@(posedge vif.drv_cb.sclk);
 					end
 				else
 					begin
-						@(negedge vif.drv_cb.sclk)
+						@(negedge vif.drv_cb.sclk);
 					end
 
 
-				vif.drv_cb.miso <= txn.miso[(lsbfe) ? i : 7 - i];
+				vif.drv_cb.miso_o <= txn.miso_o[(lsbfe) ? i : 7 - i];
 
-				`uvm_info(get_type_name(),$sformatf("data passed from driver to DUT is %s",txn.print()),UVM_LOW)
+				`uvm_info("SPI_DRIVER",$sformatf("data passed from driver to DUT is %s",txn.sprint()),UVM_LOW)
 			
 			end
 		

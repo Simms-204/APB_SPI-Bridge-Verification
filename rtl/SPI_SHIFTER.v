@@ -64,7 +64,7 @@ module SPI_SHIFTER(input PCLK,
                                    begin
                                         if(lsbfe_i == 1'b1)
                                         begin
-                                                if(count <=7)
+                                                if(count <= 3'b111)
                                                 begin
                                                         if(mosi_send_sclk0_i == 1)
                                                         begin
@@ -91,7 +91,7 @@ module SPI_SHIFTER(input PCLK,
                                                         else
                                                                 begin
                                                                 mosi_o <= 0;
-                                                                count1 <= 8;
+                                                                count1 <= 3'b111;
                                                                 end
 
                                                 end
@@ -102,9 +102,9 @@ module SPI_SHIFTER(input PCLK,
                                    begin
                                         if(lsbfe_i == 1'b1)
                                         begin
-                                                if(count <=7)
+                                                if(count <= 3'b111)
                                                 begin
-                                                        if(mosi_send_sclk_i == 0)
+                                                        if(mosi_send_sclk_i == 1'b1)
                                                         begin
                                                                 mosi_o <= shift_register[count];
                                                                 count <= count + 1'b1;
@@ -120,7 +120,7 @@ module SPI_SHIFTER(input PCLK,
                                                 begin
                                                         if(count1 >= 0)
                                                         begin
-                                                                if(mosi_send_sclk_i == 0)
+                                                                if(mosi_send_sclk_i == 1'b1)
                                                                         begin
                                                                                 mosi_o <= shift_register[count1];
                                                                                 count1 <= count1 - 1'b1;
@@ -129,7 +129,7 @@ module SPI_SHIFTER(input PCLK,
                                                         else
                                                                 begin
                                                                 mosi_o <= 0;
-                                                                count1 <= 7;
+                                                                count1 <= 3'b111;
                                                                 end
 
                                                 end
@@ -173,7 +173,7 @@ module SPI_SHIFTER(input PCLK,
                                                 end
                                                 else
                                                         begin
-
+                                                                
                                                                 count2 <= 0;
                                                         end
                                         end
@@ -207,9 +207,7 @@ module SPI_SHIFTER(input PCLK,
                                                         begin
                                                                 temp_reg[count2]
                                                                 <= miso_i;
-                                                                count2 <=
-                                                                        count2
-                                                                        + 1'b1;
+                                                                count2 <= count2 + 1'b1;
                                                         end
                                                 end
                                                 else

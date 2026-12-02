@@ -18,7 +18,7 @@ class APB_sequence extends uvm_sequence #(APB_txn);
 
 	//bit [7:0]ctrl;
 
-	APB_SPI_config env_cfg;	
+	APB_SPI_ENV_config env_cfg;	
 
 	extern function new (string name = "APB_sequence");
 
@@ -34,7 +34,7 @@ endclass:APB_sequence
 
 	task APB_sequence :: body ();
 
-		if(!uvm_config_db #(APB_SPI_config)::get(null,get_full_name(),"APB_SPI_config",env_cfg))
+		if(!uvm_config_db #(APB_SPI_ENV_config)::get(null,get_full_name(),"APB_SPI_ENV_config",env_cfg))
 
 			begin
 
@@ -74,8 +74,8 @@ endclass:reset_sequence
 
 		start_item(req);
 		
-		assert(req.randomize() with (PRESET_N == 0; PWRITE_I == 0;PADDR_I ==  3'b000;} )
-
+		assert(!req.randomize() with {PRESET_N == 0; PWRITE_I == 1;PADDR_I ==  3'b000;} )
+			`uvm_fatal("reset_sequence","randomization fails")
 		`uvm_info(get_type_name(),$sformatf("Reset sequence on address 000 %s",req.sprint()),UVM_LOW)
 		
 		finish_item(req);	
@@ -85,7 +85,7 @@ endclass:reset_sequence
 	
 		start_item(req);
 
-        assert(req.randomize() with (PRESET_N == 0; PWRITE_I == 0;PADDR_I ==  3'b001;} )
+        assert(req.randomize() with {PRESET_N == 0; PWRITE_I == 1;PADDR_I ==  3'b001;} )
         
 		`uvm_info(get_type_name(),$sformatf("Reset sequence on address 001 %s",req.sprint()),UVM_LOW)
 		
@@ -96,7 +96,7 @@ endclass:reset_sequence
 		
 		start_item(req);
 
-        assert(req.randomize() with (PRESET_N == 0; PWRITE_I == 0;PADDR_I ==  3'b010;} )
+        assert(req.randomize() with {PRESET_N == 0; PWRITE_I == 1;PADDR_I ==  3'b010;} )
         
 		`uvm_info(get_type_name(),$sformatf("Reset sequence on address 010 %s",req.sprint()),UVM_LOW)
 		
@@ -107,7 +107,7 @@ endclass:reset_sequence
 		
 		start_item(req);
                 
-		assert(req.randomize() with (PRESET_N == 0; PWRITE_I == 0;PADDR_I ==  3'b011;} )
+		assert(req.randomize() with {PRESET_N == 0; PWRITE_I == 1;PADDR_I ==  3'b011;} )
         
 		`uvm_info(get_type_name(),$sformatf("Reset sequence on address 011 %s",req.sprint()),UVM_LOW)
 		
@@ -117,7 +117,7 @@ endclass:reset_sequence
 
 		start_item(req);
                 
-		assert(req.randomize() with (PRESET_N == 0; PWRITE_I == 0;PADDR_I ==  3'b101;} )
+		assert(req.randomize() with {PRESET_N == 0; PWRITE_I == 1;PADDR_I ==  3'b101;} )
         
 		`uvm_info(get_type_name(),$sformatf("Reset sequence on address 101 %s",req.sprint()),UVM_LOW)
 		
@@ -179,7 +179,7 @@ endclass
 		
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb1 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -189,7 +189,7 @@ endclass
 
 		start_item(req);
 
-        assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+        assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb1 sequence for address 001 %s",req.sprint()),UVM_LOW)
 
@@ -199,7 +199,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb1 sequence for address 010 %s",req.sprint()),UVM_LOW)
                 
@@ -210,7 +210,7 @@ endclass
 
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
         
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb1 sequence for address 101 %s",req.sprint()),UVM_LOW)
 		
@@ -271,7 +271,7 @@ endclass
 
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb1 sequence for address 000 %s",req.sprint()),UVM_LOW)
 
@@ -281,7 +281,7 @@ endclass
 
 		start_item(req);
 
-        assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+        assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb1 sequence for address 001 %s",req.sprint()),UVM_LOW)
 		
@@ -291,7 +291,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 	
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb1 sequence for address 010 %s",req.sprint()),UVM_LOW)
 		
@@ -301,7 +301,7 @@ endclass
 
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb1 sequence for address 101 %s",req.sprint()),UVM_LOW)
 				
@@ -360,7 +360,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -370,7 +370,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 001 %s",req.sprint()),UVM_LOW)
                 
@@ -380,7 +380,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 010 %s",req.sprint()),UVM_LOW)
 				
@@ -390,7 +390,7 @@ endclass
 
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 101 %s",req.sprint()),UVM_LOW)
                 
@@ -444,7 +444,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb1 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -454,7 +454,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb1 sequence for address 001 %s",req.sprint()),UVM_LOW)
 		
@@ -464,7 +464,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb1 sequence for address 010 %s",req.sprint()),UVM_LOW)		
 		
@@ -474,7 +474,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb1 sequence for address 101 %s",req.sprint()),UVM_LOW)		
 		
@@ -532,7 +532,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -542,7 +542,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 001 %s",req.sprint()),UVM_LOW)	
 				
@@ -552,7 +552,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 010 %s",req.sprint()),UVM_LOW)		
 				
@@ -563,7 +563,7 @@ endclass
 
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha0lsb0 sequence for address 101 %s",req.sprint()),UVM_LOW)		
 				
@@ -619,7 +619,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb0 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -629,7 +629,7 @@ endclass
 
 		start_item(req);
         
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb0 sequence for address 001 %s",req.sprint()),UVM_LOW)
 				
@@ -639,7 +639,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb0 sequence for address 010 %s",req.sprint()),UVM_LOW)		
 				
@@ -649,7 +649,7 @@ endclass
 
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol0cpha1lsb0 sequence for address 101 %s",req.sprint()),UVM_LOW)		
 				
@@ -705,7 +705,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha0lsb0 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -715,7 +715,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha0lsb0 sequence for address 001 %s",req.sprint()),UVM_LOW)	
 				
@@ -725,7 +725,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I== 1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha0lsb0 sequence for address 010 %s",req.sprint()),UVM_LOW)		
 				
@@ -735,7 +735,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha0lsb0 sequence for address 101 %s",req.sprint()),UVM_LOW)		
 				
@@ -792,7 +792,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb0 sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -802,7 +802,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb0 sequence for address 001 %s",req.sprint()),UVM_LOW)
 				
@@ -812,7 +812,7 @@ endclass
 
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb0 sequence for address 010 %s",req.sprint()),UVM_LOW)
 				
@@ -822,7 +822,7 @@ endclass
 
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The cpol1cpha1lsb0 sequence for address 101 %s",req.sprint()),UVM_LOW)		
 				
@@ -877,7 +877,7 @@ endclass
 		
 		start_item(req);
 		
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==0; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I ==1; PADDR_I == 3'b000; PWDATA_I  == data1 ;});
 		
 		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 000 %s",req.sprint()),UVM_LOW)
 		
@@ -887,7 +887,7 @@ endclass
 
 		start_item(req);
         
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b001; PWDATA_I  == data2 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 001 %s",req.sprint()),UVM_LOW)		
 				
@@ -897,7 +897,7 @@ endclass
 		
 		start_item(req);
                 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==0;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I==1;PADDR_I == 3'b010; PWDATA_I  == data3 ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 010 %s",req.sprint()),UVM_LOW)		
 				
@@ -908,7 +908,7 @@ endclass
 
 		start_item(req);
 
-		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 0; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
+		assert(req.randomize() with {PRESET_N == 1'b1;PWRITE_I == 1; PADDR_I == 3'b101; PWDATA_I  == 8'hAB ;});
                 
 		`uvm_info(get_type_name(),$sformatf("The lowpowermode sequence for address 101 %s",req.sprint()),UVM_LOW)
 				

@@ -48,7 +48,7 @@ class APB_txn extends uvm_sequence_item;
 
 	constraint valid_reset{
 
-		PRRESET_N dist { 0 := 1 , 1 := 99};
+		PRESET_N dist { 0 := 1 , 1 := 99};
 
 	}
 	
@@ -56,7 +56,7 @@ class APB_txn extends uvm_sequence_item;
 
 	`uvm_object_utils_begin(APB_txn)
 
-		`uvm_field_int(PCLK,UVM_ALL_ON)
+		//`uvm_field_int(PCLK,UVM_ALL_ON)  // PCLK not a txn field (bit PCLK is commented out)
 
 		`uvm_field_int(PRESET_N,UVM_ALL_ON)
 

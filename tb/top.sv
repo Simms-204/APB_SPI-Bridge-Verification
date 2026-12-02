@@ -7,6 +7,7 @@ module top;// yeyy ninnakkan
 	
 	bit clk;
 	
+	//initial clk = 1'b1;
 	always #5 clk = ~clk;
 	
 	APB_interface APB_if (clk);
@@ -25,7 +26,7 @@ module top;// yeyy ninnakkan
 					.PSEL_i(APB_if.PSEL_I),
 					.PENABLE_i(APB_if.PENABLE_I), 
 					.PWDATA_i(APB_if.PWDATA_I), 
-					.PRDATA_o(APB_if.PRDATA_o), 
+					.PRDATA_o(APB_if.PRDATA_O), 
 					.PREADY_o(APB_if.PREADY_O),
 					.PSLVERR_o(APB_if.PSLVERR_O), 
 					.miso_i(SPI_if.miso_o), 

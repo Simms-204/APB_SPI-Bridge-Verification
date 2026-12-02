@@ -1,0 +1,1127 @@
+UVM_INFO /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_root.svh(457) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.2
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_WARNING /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh(207) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_INFO /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh(210) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test cpol0cpha0lsb1_test...
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_agent.sv(45) @ 0: uvm_test_top.envh.apb_agent [APB_agent] APB_AGENT BUILT
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(48) @ 0: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] APB_DRIVER BUILT
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(51) @ 0: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR BUILT
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(137) @ 0: uvm_test_top.envh.sb [APB_SPI_SCOREBOARD] No reset_case found
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(145) @ 0: uvm_test_top.envh.sb [APB_SPI_SCOREBOARD] No low_pwr_case found
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_agent.sv(35) @ 0: uvm_test_top.envh.spi_agent [SPI_agent] SPI_AGENT BUILT
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(50) @ 0: uvm_test_top.envh.spi_agent.spi_drv [SPI_driver] SPI_DRIVER BUILT
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(57) @ 0: uvm_test_top.envh.spi_agent.spi_mon [SPI_monitor] SPI_MONITOR BUILT
+UVM_INFO /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_root.svh(531) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                         Type                        Size  Value
+--------------------------------------------------------------------
+<unnamed>                    uvm_root                    -     @70  
+  uvm_test_top               cpol0cpha0lsb1_test         -     @168 
+    envh                     APB_SPI_ENV                 -     @249 
+      apb_agent              APB_agent                   -     @268 
+        apb_drv              APB_driver                  -     @557 
+          rsp_port           uvm_analysis_port           -     @574 
+          seq_item_port      uvm_seq_item_pull_port      -     @565 
+        apb_mon              APB_monitor                 -     @538 
+          apb_mon_port       uvm_analysis_port           -     @546 
+        apb_seqrh            APB_sequencer               -     @583 
+          rsp_export         uvm_analysis_export         -     @591 
+          seq_item_export    uvm_seq_item_pull_imp       -     @697 
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+      apb_spi_vir_seqrh      APB_SPI_virtual_sequencer   -     @288 
+        apb_seqrh            APB_sequencer               -     @725 
+          rsp_export         uvm_analysis_export         -     @733 
+          seq_item_export    uvm_seq_item_pull_imp       -     @839 
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+        rsp_export           uvm_analysis_export         -     @296 
+        seq_item_export      uvm_seq_item_pull_imp       -     @403 
+        spi_seqrh            SPI_sequencer               -     @848 
+          rsp_export         uvm_analysis_export         -     @856 
+          seq_item_export    uvm_seq_item_pull_imp       -     @962 
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+        arbitration_queue    array                       0     -    
+        lock_queue           array                       0     -    
+        num_last_reqs        integral                    32    'd1  
+        num_last_rsps        integral                    32    'd1  
+      sb                     APB_SPI_scoreboard          -     @412 
+        APB_fifo             uvm_tlm_analysis_fifo #(T)  -     @420 
+          analysis_export    uvm_analysis_imp            -     @464 
+          get_ap             uvm_analysis_port           -     @455 
+          get_peek_export    uvm_get_peek_imp            -     @437 
+          put_ap             uvm_analysis_port           -     @446 
+          put_export         uvm_put_imp                 -     @428 
+        SPI_fifo             uvm_tlm_analysis_fifo #(T)  -     @473 
+          analysis_export    uvm_analysis_imp            -     @517 
+          get_ap             uvm_analysis_port           -     @508 
+          get_peek_export    uvm_get_peek_imp            -     @490 
+          put_ap             uvm_analysis_port           -     @499 
+          put_export         uvm_put_imp                 -     @481 
+      spi_agent              SPI_agent                   -     @280 
+        spi_drv              SPI_driver                  -     @1010
+          rsp_port           uvm_analysis_port           -     @1027
+          seq_item_port      uvm_seq_item_pull_port      -     @1018
+        spi_mon              SPI_monitor                 -     @991 
+          monitor_port       uvm_analysis_port           -     @999 
+        spi_seqrh            SPI_sequencer               -     @1036
+          rsp_export         uvm_analysis_export         -     @1044
+          seq_item_export    uvm_seq_item_pull_imp       -     @1150
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+--------------------------------------------------------------------
+UVM_INFO /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 0: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 0: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 5: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h0  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 15: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_sequence.sv(184) @ 15: uvm_test_top.envh.apb_agent.apb_seqrh@@cpol0cpha0lsb1_seqs [cpol0cpha0lsb1] The cpol0cpha0lsb1 sequence for address 000 --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h0                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hf3                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    15                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(90) @ 15: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] The transaction received from sequencer is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h0                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hf3                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    15                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(102) @ 15: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is IDLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(106) @ 25: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is SETUP_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 35: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h0  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h0  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(144) @ 35: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is ENABLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1260
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h0  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hf3 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(172) @ 45: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The transaction sent to the DUT is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h0                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hf3                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    15                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 45: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1260
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h0  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hf3 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1466
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h0  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hf3 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 45: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 45: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 45: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1466
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h0  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hf3 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_sequence.sv(194) @ 45: uvm_test_top.envh.apb_agent.apb_seqrh@@cpol0cpha0lsb1_seqs [cpol0cpha0lsb1] The cpol0cpha0lsb1 sequence for address 001 --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h1                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h18                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    45                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(90) @ 45: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] The transaction received from sequencer is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h1                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h18                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    45                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(102) @ 45: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is IDLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(106) @ 55: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is SETUP_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(144) @ 65: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is ENABLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1480
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h1  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h18 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(172) @ 75: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The transaction sent to the DUT is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h1                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h18                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    45                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 75: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1480
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h1  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h18 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1505
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h1  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h18 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 75: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 75: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 75: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1505
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h1  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h18 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_sequence.sv(204) @ 75: uvm_test_top.envh.apb_agent.apb_seqrh@@cpol0cpha0lsb1_seqs [cpol0cpha0lsb1] The cpol0cpha0lsb1 sequence for address 010 --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h2                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h11                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    75                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(90) @ 75: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] The transaction received from sequencer is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h2                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h11                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    75                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(102) @ 75: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is IDLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 85: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h0  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(106) @ 85: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is SETUP_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(144) @ 95: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is ENABLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 105: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h0  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1519
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h2  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h11 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(172) @ 105: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The transaction sent to the DUT is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h2                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'h11                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    75                                                       
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 105: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1519
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h2  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h11 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1547
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h2  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h11 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 105: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 105: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 105: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1547
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h2  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'h11 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_sequence.sv(215) @ 105: uvm_test_top.envh.apb_agent.apb_seqrh@@cpol0cpha0lsb1_seqs [cpol0cpha0lsb1] The cpol0cpha0lsb1 sequence for address 101 --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h5                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hab                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    105                                                      
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(90) @ 105: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] The transaction received from sequencer is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h5                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hab                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    105                                                      
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(102) @ 105: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is IDLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(106) @ 115: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is SETUP_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 125: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h0  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(144) @ 125: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is ENABLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1561
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hab 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(172) @ 135: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The transaction sent to the DUT is --------------------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                                    
+--------------------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1310                                                    
+  PRESET_N                     integral  1     'h1                                                      
+  PADDR_I                      integral  3     'h5                                                      
+  PSEL_I                       integral  1     'h0                                                      
+  PENABLE_I                    integral  1     'h0                                                      
+  PWRITE_I                     integral  1     'h1                                                      
+  PWDATA_I                     integral  8     'hab                                                     
+  PRDATA_O                     integral  8     'h0                                                      
+  PREADY_O                     integral  1     'h0                                                      
+  PSLVERR_O                    integral  1     'h0                                                      
+  begin_time                   time      64    105                                                      
+  depth                        int       32    'd2                                                      
+  parent sequence (name)       string    19    cpol0cpha0lsb1_seqs                                      
+  parent sequence (full name)  string    57    uvm_test_top.envh.apb_agent.apb_seqrh.cpol0cpha0lsb1_seqs
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh                    
+--------------------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 135: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1561
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hab 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1587
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hab 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 135: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 135: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 135: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1587
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hab 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_sequence.sv(79) @ 135: uvm_test_top.envh.spi_agent.spi_seqrh@@SPI_seqh [SPI_sequence1] The SPI sequence is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(95) @ 135: uvm_test_top.envh.spi_agent.spi_drv [SPI_driver]  IN SPI_DRIVER
+Send data set to 1
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 205: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h21 
+  miso_o           integral  8     'h20 
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 245: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 285: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h61 
+  miso_o           integral  8     'h60 
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 325: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 365: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h61 
+  miso_o           integral  8     'he0 
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(183) @ 365: uvm_test_top.envh.sb [APB_SPI_scoreboard] the SPI transaction from scoreboard is 
+ ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h61 
+  miso_o           integral  8     'he0 
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+the transactions got from APB and SPI are 
+ APB_txn 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1587
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h1  
+  PWDATA_I   integral  8     'hab 
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+ 
+
+ SPI_txn 
+ ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1266
+  mosi_i           integral  8     'h61 
+  miso_o           integral  8     'he0 
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(222) @ 365: uvm_test_top.envh.sb [APB_SPI_scoreboard] write operation error
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 405: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 445: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h1  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 485: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 525: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h1  
+  miso_o           integral  8     'h3  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 565: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 605: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h5  
+  miso_o           integral  8     'h7  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 645: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 685: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h5  
+  miso_o           integral  8     'hf  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_driver.sv(122) @ 725: uvm_test_top.envh.spi_agent.spi_drv [SPI_DRIVER] data passed from driver to DUT is ---------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                         
+---------------------------------------------------------------------------------------------
+req                            SPI_txn   -     @1615                                         
+  mosi_i                       integral  8     'h0                                           
+  miso_o                       integral  8     'h7f                                          
+  ss_i                         integral  1     'h0                                           
+  sclk                         integral  1     'h0                                           
+  spi_intr_rqst_i              integral  1     'h0                                           
+  begin_time                   time      64    135                                           
+  depth                        int       32    'd2                                           
+  parent sequence (name)       string    8     SPI_seqh                                      
+  parent sequence (full name)  string    46    uvm_test_top.envh.spi_agent.spi_seqrh.SPI_seqh
+  sequencer                    string    37    uvm_test_top.envh.spi_agent.spi_seqrh         
+---------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 765: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h15 
+  miso_o           integral  8     'hf  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 845: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h35 
+  miso_o           integral  8     'hf  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/SPI_AGT/SPI_monitor.sv(132) @ 925: uvm_test_top.envh.spi_agent.spi_mon [SPI_MONITOR] The monitored data from SPI_MONITOR IS ----------------------------------------
+Name               Type      Size  Value
+----------------------------------------
+txn                SPI_txn   -     @1633
+  mosi_i           integral  8     'h75 
+  miso_o           integral  8     'hf  
+  ss_i             integral  1     'h0  
+  sclk             integral  1     'h0  
+  spi_intr_rqst_i  integral  1     'h1  
+----------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_sequence.sv(961) @ 925: uvm_test_top.envh.apb_agent.apb_seqrh@@APB_rdh [APB_read] The read sequence for address 101 --------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                        
+--------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1671                                        
+  PRESET_N                     integral  1     'h1                                          
+  PADDR_I                      integral  3     'h5                                          
+  PSEL_I                       integral  1     'h0                                          
+  PENABLE_I                    integral  1     'h0                                          
+  PWRITE_I                     integral  1     'h0                                          
+  PWDATA_I                     integral  8     'hd5                                         
+  PRDATA_O                     integral  8     'h0                                          
+  PREADY_O                     integral  1     'h0                                          
+  PSLVERR_O                    integral  1     'h0                                          
+  begin_time                   time      64    925                                          
+  depth                        int       32    'd2                                          
+  parent sequence (name)       string    7     APB_rdh                                      
+  parent sequence (full name)  string    45    uvm_test_top.envh.apb_agent.apb_seqrh.APB_rdh
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh        
+--------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(90) @ 925: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] The transaction received from sequencer is --------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                        
+--------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1671                                        
+  PRESET_N                     integral  1     'h1                                          
+  PADDR_I                      integral  3     'h5                                          
+  PSEL_I                       integral  1     'h0                                          
+  PENABLE_I                    integral  1     'h0                                          
+  PWRITE_I                     integral  1     'h0                                          
+  PWDATA_I                     integral  8     'hd5                                         
+  PRDATA_O                     integral  8     'h0                                          
+  PREADY_O                     integral  1     'h0                                          
+  PSLVERR_O                    integral  1     'h0                                          
+  begin_time                   time      64    925                                          
+  depth                        int       32    'd2                                          
+  parent sequence (name)       string    7     APB_rdh                                      
+  parent sequence (full name)  string    45    uvm_test_top.envh.apb_agent.apb_seqrh.APB_rdh
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh        
+--------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(102) @ 925: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is IDLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(106) @ 925: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is SETUP_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(144) @ 935: uvm_test_top.envh.apb_agent.apb_drv [APB_DRIVER] This is ENABLE_STATE
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1601
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h0  
+  PWDATA_I   integral  8     'h0  
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(167) @ 945: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The data read from the PRDATA is 00000000
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(172) @ 945: uvm_test_top.envh.apb_agent.apb_drv [uvm_test_top.envh.apb_agent.apb_drv] The transaction sent to the DUT is --------------------------------------------------------------------------------------------
+Name                           Type      Size  Value                                        
+--------------------------------------------------------------------------------------------
+APB_txn                        APB_txn   -     @1671                                        
+  PRESET_N                     integral  1     'h1                                          
+  PADDR_I                      integral  3     'h5                                          
+  PSEL_I                       integral  1     'h0                                          
+  PENABLE_I                    integral  1     'h0                                          
+  PWRITE_I                     integral  1     'h0                                          
+  PWDATA_I                     integral  8     'hd5                                         
+  PRDATA_O                     integral  8     'h0                                          
+  PREADY_O                     integral  1     'h0                                          
+  PSLVERR_O                    integral  1     'h0                                          
+  begin_time                   time      64    925                                          
+  depth                        int       32    'd2                                          
+  parent sequence (name)       string    7     APB_rdh                                      
+  parent sequence (full name)  string    45    uvm_test_top.envh.apb_agent.apb_seqrh.APB_rdh
+  sequencer                    string    37    uvm_test_top.envh.apb_agent.apb_seqrh        
+--------------------------------------------------------------------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 945: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1601
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h0  
+  PWDATA_I   integral  8     'h0  
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_ERROR /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(332) @ 945: uvm_test_top.envh.sb [APB_SPI_scoreboard] read operation error
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(132) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] the transaction which is monitored is as follows ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1689
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h0  
+  PWDATA_I   integral  8     'h0  
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(84) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR RUNNING
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_monitor.sv(98) @ 945: uvm_test_top.envh.apb_agent.apb_mon [APB_monitor] APB_MONITOR COLLECTING DATA
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/APB_AGT/APB_driver.sv(86) @ 945: uvm_test_top.envh.apb_agent.apb_drv [APB_driver] Waiting for the transaction from sequencer
+UVM_INFO /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(168) @ 945: uvm_test_top.envh.sb [APB_SPI_scoreboard] the APB transaction from scoreboard is 
+ ----------------------------------
+Name         Type      Size  Value
+----------------------------------
+txn          APB_txn   -     @1689
+  PRESET_N   integral  1     'h1  
+  PADDR_I    integral  3     'h5  
+  PSEL_I     integral  1     'h1  
+  PENABLE_I  integral  1     'h1  
+  PWRITE_I   integral  1     'h0  
+  PWDATA_I   integral  8     'h0  
+  PRDATA_O   integral  8     'h0  
+  PREADY_O   integral  1     'h1  
+  PSLVERR_O  integral  1     'h0  
+----------------------------------
+
+UVM_ERROR /home/simhadri/APB_SPI-Bridge-Verification/tb/APB_SPI_scoreboard.sv(332) @ 945: uvm_test_top.envh.sb [APB_SPI_scoreboard] read operation error
+UVM_INFO /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_report_server.svh(1009) @ 945: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  118
+UVM_WARNING :    2
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[APB_DRIVER]    15
+[APB_SPI_SCOREBOARD]     2
+[APB_SPI_scoreboard]    14
+[APB_agent]     1
+[APB_driver]    12
+[APB_monitor]    33
+[APB_read]     1
+[NO_DPI_TSTNAME]     1
+[NO_DPI_USED]     1
+[NO_VISIT_CHECK]     1
+[RNTST]     1
+[SPI_DRIVER]     7
+[SPI_MONITOR]    15
+[SPI_agent]     1
+[SPI_driver]     2
+[SPI_monitor]     1
+[SPI_sequence1]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[cpol0cpha0lsb1]     4
+[uvm_test_top.envh.apb_agent.apb_drv]     6
+
+- /home/simhadri/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 945ps; walltime 0.171 s; speed 5.533 ns/s
+- Verilator: cpu 0.140 s on 1 threads; allocated 54 MB

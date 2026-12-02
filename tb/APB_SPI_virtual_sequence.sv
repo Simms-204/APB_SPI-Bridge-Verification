@@ -84,7 +84,7 @@ endclass
 
 class reset_vseq extends APB_SPI_virtual_sequence;
 
-	`uvm_object_utils(APB_SPI_virtual_sequence)
+	`uvm_object_utils(reset_vseq)
 
 	extern function new (string name = "reset_vseq");
 
@@ -104,11 +104,11 @@ task reset_vseq :: body();
 
 	super.body();	
 
-	reset_APB_seq = reset_sequence :: type_id :: create ("reset_APB_seq");
+	rst_APB_seqs = reset_sequence :: type_id :: create ("rst_APB_seq");
 
 	APB_rdh = APB_read :: type_id :: create ("APB_rdh");
 
-	reset_APB_seq.start(APB_seqrh);
+	rst_APB_seqs.start(APB_seqrh);
 
 	#200;
 	
@@ -427,7 +427,7 @@ endclass
 
         endtask
 
-class low_power_mod_vseqs extends APB_SPI_virtual_sequence;
+class low_power_mode_vseqs extends APB_SPI_virtual_sequence;
 
         `uvm_object_utils(low_power_mode_vseqs)
 
@@ -439,7 +439,7 @@ endclass
 
         function low_power_mode_vseqs :: new (string name = "low_power_mode_vseqs");
 
-                super.new (name);
+                super.new(name);
 
         endfunction
 

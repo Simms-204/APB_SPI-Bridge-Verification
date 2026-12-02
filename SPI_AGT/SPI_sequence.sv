@@ -35,7 +35,7 @@ endclass
 
 	task SPI_sequence :: body();
 
-		if(!uvm_config_db #(APB_SPI_ENV_config)::get(this, "" , "APB_SPI_ENV_config",APB_SPI_cfg))
+		if(!uvm_config_db #(APB_SPI_ENV_config)::get(null,get_full_name() , "APB_SPI_ENV_config",APB_SPI_cfg))
 
 			`uvm_fatal("SPI_sequence","Not able to get the APB_SPI_ENV_configuration")
 
@@ -76,7 +76,7 @@ endclass
 
 		assert(req.randomize());
 
-		`uvm_info(get_type_name(),$sformatf()"The SPI sequence is %s",req.sprint()),UVM_LOW)	
+		`uvm_info(get_type_name(),$sformatf("The SPI sequence is %s",req.sprint()),UVM_LOW)	
 
 		finish_item(req);
 	

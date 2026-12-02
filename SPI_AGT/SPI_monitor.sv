@@ -18,7 +18,7 @@ class SPI_monitor extends uvm_monitor;
 
 	SPI_txn txn;
 
-	bit ctrl [7:0];
+	bit [7:0] ctrl ;
 
 	bit cpol;
 	
@@ -43,6 +43,8 @@ endclass
 	function SPI_monitor :: new (string name = "SPI_monitor", uvm_component parent);
 
 		super.new(name,parent);
+
+		monitor_port = new("monitor_port",this);
 
 	endfunction 
 	
@@ -104,19 +106,21 @@ endclass
 		
 		
 			
-				wait(!vif.mon_cb.ss)
+				wait(!vif.mon_cb.ss_i);
 					
 					for(int i = 0 ; i < 8 ; i++)
+
+						begin
 						
-						bit idx = (lsbfe) ? i : 7 - i; 
+						int idx = (lsbfe) ? i : 7 - i; 
 						
 						if(cpol ^ cpha)
 							begin
-								@(negedge vif.mon_cb.sclk)
+								@(negedge vif.mon_cb.sclk);
 							end
 						else
 							begin
-								@(posedge vif.mon_cb.sclk)
+								@(posedge vif.mon_cb.sclk);
 							end
 							
 						txn.mosi_i[idx] = vif.mon_cb.mosi_i;
@@ -124,6 +128,10 @@ endclass
 						txn.miso_o[idx] = vif.mon_cb.miso_o;
 					
 						txn.spi_intr_rqst_i = vif.mon_cb.spi_intr_rqst_i;
+
+						`uvm_info("SPI_MONITOR", $sformatf("The monitored data from SPI_MONITOR IS %s",txn.sprint()),UVM_LOW)
+
+						end
 	
 						monitor_port.write(txn);		
 	endtask
