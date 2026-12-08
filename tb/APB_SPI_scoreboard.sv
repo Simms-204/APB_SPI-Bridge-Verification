@@ -330,6 +330,7 @@ task APB_SPI_scoreboard :: compare_data_1();
 
                             begin
                                 `uvm_error( get_type_name(), "read operation error" )
+                                 `uvm_info( get_type_name(),$sformatf( "the APB and SPI transaction which are not equal are   \n %s \n %s", SPI_txn_h.sprint(), APB_txn_h.sprint() ), UVM_LOW )
                             end	
                     end
              

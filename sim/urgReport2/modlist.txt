@@ -1,0 +1,14 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  ASSERT 
+ 13.33  13.33 
+
+
+Total modules in report: 2
+-------------------------------------------------------------------------------
+Warning: This is only the limited module list for assertion coverage because the design file can not be found in loading base coverage database.
+SCORE  ASSERT NAME        
+  0.00   0.00 uvm_pkg     
+ 13.95  13.95 APB_SPI_pkg 
+

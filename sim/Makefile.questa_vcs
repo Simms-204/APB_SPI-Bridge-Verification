@@ -18,11 +18,11 @@ RTL_IF  = ../rtl/APB_interface.sv ../rtl/SPI_interface.sv
 
 # DUT blocks (top_module + the 4 blocks it instantiates).
 # Paths contain spaces, so every file is quoted.
-RTL     = "../tb/APB_Project/Baud_Generator_Block/rtl/Abid_baud_rate_generator.v" \
-          "../tb/APB_Project/SPI_Slave_Select_Block/rtl/SPI_Slave_select.v" \
-          "../tb/APB_Project/SPI_SHIFTER/rtl/SPI_SHIFTER.v" \
-          "../tb/APB_Project/SPI_APB_Slave Interface/rtl/SPI_APB_SLAVE.v" \
-          "../tb/APB_Project/top block/top_module.v"
+RTL     = "../rtl/Baud_Generator.v" \
+          "../rtl/SPI_Slave_select.v" \
+          "../rtl/SPI_SHIFTER.v" \
+          "../rtl/SPI_APB_SLAVE.v" \
+          "../rtl/top_module.v"
 
 SVTB1 = ../tb/top.sv
 INC   = +incdir+../tb +incdir+../APB_AGT +incdir+../SPI_AGT +incdir+../rtl

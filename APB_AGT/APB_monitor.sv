@@ -98,8 +98,26 @@ endclass
 		`uvm_info(get_type_name(), "APB_MONITOR COLLECTING DATA",UVM_LOW)
 
 		@(vif.mon_cb); // : the new call waits for edge N+1, so the transfer is handled once and time advances.
+		
+		`uvm_info("DBG", "passed @(mon_cb)", UVM_LOW)
 	
 		wait(vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I && vif.mon_cb.PREADY_O)
+		
+		
+		/*do	// : the new call waits for edge N+1, so the transfer is handled once and time advances.
+		
+		begin
+		
+			@(vif.mon_cb);
+		
+			`uvm_info("DBG", "passed @(mon_cb)", UVM_LOW)
+			
+		end
+	
+		while(!(vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I && vif.mon_cb.PREADY_O));*/
+		
+		
+		`uvm_info("DBG", "passed wait", UVM_LOW)
 		
 		txn.PRESET_N = vif.mon_cb.PRESET_N;
 		
@@ -130,8 +148,12 @@ endclass
 			end
 
 		`uvm_info(get_type_name(),$sformatf("the transaction which is monitored is as follows %s",txn.sprint()),UVM_LOW)
+		
+		//while (vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I) @(vif.mon_cb);
 
 		apb_mon_port.write(txn);
+		
+		wait(!(vif.mon_cb.PSEL_I && vif.mon_cb.PENABLE_I));
 
 	endtask
 		

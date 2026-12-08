@@ -95,12 +95,14 @@ endclass
 		`uvm_info(get_type_name(), " IN SPI_DRIVER",UVM_MEDIUM)
 		
 		wait(vif.drv_cb.ss_i == 0); // waits for the slave select to go low
+		
+			`uvm_info("IN SPI_DRIVER","Slave select signal is low",UVM_MEDIUM)
 
 		if(!cpha)
 			
 			begin
 				
-				vif.drv_cb.miso_o <= txn.miso_o[(lsbfe)? 1:7];
+				vif.drv_cb.miso_o <= txn.miso_o[(lsbfe)? 0:7];
 			
 			end
 

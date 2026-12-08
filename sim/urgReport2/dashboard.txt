@@ -1,0 +1,34 @@
+Dashboard
+
+Date: Tue Dec  8 11:41:54 2026
+
+User: SimHAdri
+
+Version: X-2025.06
+Command line: urg -dir mem_cov2.vdb -format both -report urgReport2
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  ASSERT GROUP  
+ 56.21  13.33  99.09 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  ASSERT NAME        
+ 13.95  13.95 APB_SPI_pkg 
+  0.00   0.00 uvm_pkg     
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  ASSERT 
+ 13.33  13.33 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 99.09  99.09     1      
+

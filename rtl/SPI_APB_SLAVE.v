@@ -172,8 +172,8 @@ module SPI_APB_SLAVE(input PCLK,
         end
 
 
-
-assign PREADY_o = (NEXTSTATE == ENABLE);
+//assign PREADY_o = (NEXTSTATE == ENABLE);
+assign PREADY_o = (STATE == ENABLE);
 //      Write PSLVERR part
 assign PSLVERR_o = (!tip_i) & (STATE == ENABLE);
 
@@ -227,9 +227,33 @@ always@(posedge PCLK,negedge PRESET_N)
                 SPI_BR = SPI_BR;
                 end
         end
-always@(posedge PCLK,negedge PRESET_N)
+/*always@(posedge PCLK,negedge PRESET_N)
         begin
         if(!PRESET_N)
+                begin
+                PRDATA_o = 0;
+                end
+        else if(rd_enb)
+                begin
+                case(PADDR_i)
+                3'b000:PRDATA_o = SPI_CR_1;
+                3'b001:PRDATA_o = SPI_CR_2;
+                3'b010:PRDATA_o = SPI_BR;
+                3'b011:PRDATA_o = SPI_SR;
+                3'b101:PRDATA_o = SPI_DR;
+                default : PRDATA_o = PRDATA_o;
+                endcase
+
+                end
+        else
+                begin
+                PRDATA_o = PRDATA_o;
+                end
+        end*/
+        
+        always@(*)
+        begin
+        if(!rd_enb)
                 begin
                 PRDATA_o = 0;
                 end
@@ -360,7 +384,7 @@ always@(posedge PCLK,negedge PRESET_N)
                 SPI_BR =  8'b00000000;
                 SPI_SR =  8'b00100000;
                 SPI_DR =  8'b00000000;*/
-                PRDATA_o = 0;
+                //PRDATA_o = 0;
 		
                 end
                 else

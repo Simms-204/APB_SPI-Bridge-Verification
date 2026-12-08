@@ -1,0 +1,742 @@
+Group : APB_SPI_pkg::APB_SPI_scoreboard::write_cov
+
+===============================================================================
+Group : APB_SPI_pkg::APB_SPI_scoreboard::write_cov
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 98.18  98.18    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/sim/../tb/APB_SPI_scoreboard.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                 
+ 98.18 1      100    1        64           64            top.me.obj.write_cov 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   APB_SPI_pkg::APB_SPI_scoreboard::write_cov
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       1         12      97.78   
+Crosses   2        0         2       100.00  
+
+
+Variables for Group  APB_SPI_pkg::APB_SPI_scoreboard::write_cov
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+RESET    1        0         1       100.00  100  1      1        0                    
+ADDR     5        1         4       80.00   100  1      1        0                    
+SELX     1        0         1       100.00  100  1      1        0                    
+ENABLE   1        0         1       100.00  100  1      1        0                    
+WRITE    1        0         1       100.00  100  1      1        0                    
+READY    1        0         1       100.00  100  1      1        0                    
+ERROR    1        0         1       100.00  100  1      1        0                    
+WDATA    1        0         1       100.00  100  1      1        0                    
+RDATA    1        0         1       100.00  100  1      1        0                    
+
+
+Crosses for Group  APB_SPI_pkg::APB_SPI_scoreboard::write_cov
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+selx_enable     1        0         1       100.00  100  1      1        0                     
+sel_enable_read 1        0         1       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable RESET
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for RESET
+
+
+Bins
+
+NAME COUNT AT LEAST 
+rst  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ADDR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for ADDR
+
+
+Uncovered bins
+
+NAME   COUNT AT LEAST NUMBER 
+addr_3 0     1        1      
+
+
+Covered bins
+
+NAME   COUNT AT LEAST 
+addr_0 1     1        
+addr_1 1     1        
+addr_2 1     1        
+addr_5 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SELX
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SELX
+
+
+Bins
+
+NAME COUNT AT LEAST 
+sel  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for ENABLE
+
+
+Bins
+
+NAME COUNT AT LEAST 
+enb  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WRITE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for WRITE
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+write 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable READY
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for READY
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+ready 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ERROR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for ERROR
+
+
+Bins
+
+NAME COUNT AT LEAST 
+err  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for WDATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable RDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for RDATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross selx_enable
+
+
+Samples crossed: SELX ENABLE
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 1        0         1       100.00          
+
+
+Automatically Generated Cross Bins for selx_enable
+
+
+Bins
+
+SELX ENABLE COUNT AT LEAST 
+sel  enb    5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross sel_enable_read
+
+
+Samples crossed: SELX ENABLE READY
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 1        0         1       100.00          
+
+
+Automatically Generated Cross Bins for sel_enable_read
+
+
+Bins
+
+SELX ENABLE READY COUNT AT LEAST 
+sel  enb    ready 5     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : top.me.obj.write_cov
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 98.18 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                       
+ 98.18  98.18    1      100    1        1            64           64                    APB_SPI_pkg::APB_SPI_scoreboard::write_cov 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   top.me.obj.write_cov
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       1         12      97.78   
+Crosses   2        0         2       100.00  
+
+
+Variables for Group Instance  top.me.obj.write_cov
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+RESET    1        0         1       100.00  100  1      1        0                    
+ADDR     5        1         4       80.00   100  1      1        0                    
+SELX     1        0         1       100.00  100  1      1        0                    
+ENABLE   1        0         1       100.00  100  1      1        0                    
+WRITE    1        0         1       100.00  100  1      1        0                    
+READY    1        0         1       100.00  100  1      1        0                    
+ERROR    1        0         1       100.00  100  1      1        0                    
+WDATA    1        0         1       100.00  100  1      1        0                    
+RDATA    1        0         1       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  top.me.obj.write_cov
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+selx_enable     1        0         1       100.00  100  1      1        0                     
+sel_enable_read 1        0         1       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable RESET
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for RESET
+
+
+Bins
+
+NAME COUNT AT LEAST 
+rst  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ADDR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        1         4       80.00   
+
+
+User Defined Bins for ADDR
+
+
+Uncovered bins
+
+NAME   COUNT AT LEAST NUMBER 
+addr_3 0     1        1      
+
+
+Covered bins
+
+NAME   COUNT AT LEAST 
+addr_0 1     1        
+addr_1 1     1        
+addr_2 1     1        
+addr_5 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SELX
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SELX
+
+
+Bins
+
+NAME COUNT AT LEAST 
+sel  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for ENABLE
+
+
+Bins
+
+NAME COUNT AT LEAST 
+enb  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WRITE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for WRITE
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+write 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable READY
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for READY
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+ready 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ERROR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for ERROR
+
+
+Bins
+
+NAME COUNT AT LEAST 
+err  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for WDATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable RDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for RDATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross selx_enable
+
+
+Samples crossed: SELX ENABLE
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 1        0         1       100.00          
+
+
+Automatically Generated Cross Bins for selx_enable
+
+
+Bins
+
+SELX ENABLE COUNT AT LEAST 
+sel  enb    5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross sel_enable_read
+
+
+Samples crossed: SELX ENABLE READY
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 1        0         1       100.00          
+
+
+Automatically Generated Cross Bins for sel_enable_read
+
+
+Bins
+
+SELX ENABLE READY COUNT AT LEAST 
+sel  enb    ready 5     1        
+
+
+Group : APB_SPI_pkg::APB_SPI_scoreboard::read_cov
+
+===============================================================================
+Group : APB_SPI_pkg::APB_SPI_scoreboard::read_cov
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home2/WBRN32/SimHAdri/VLSI_RN_ONLINE/UVM_LABS/APB_SPI_VERIFICATION/sim/../tb/APB_SPI_scoreboard.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                
+100.00 1      100    1        64           64            top.me.obj.read_cov 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   APB_SPI_pkg::APB_SPI_scoreboard::read_cov
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group  APB_SPI_pkg::APB_SPI_scoreboard::read_cov
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+SLAVE_SELECT  1        0         1       100.00  100  1      1        0                    
+MISO_DATA     1        0         1       100.00  100  1      1        0                    
+MOSI_DATA     1        0         1       100.00  100  1      1        0                    
+SPI_INTER_REQ 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SLAVE_SELECT
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SLAVE_SELECT
+
+
+Bins
+
+NAME COUNT AT LEAST 
+ss1  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable MISO_DATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for MISO_DATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable MOSI_DATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for MOSI_DATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SPI_INTER_REQ
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SPI_INTER_REQ
+
+
+Bins
+
+NAME COUNT AT LEAST 
+inpt 1     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : top.me.obj.read_cov
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                      
+100.00 100.00    1      100    1        1            64           64                    APB_SPI_pkg::APB_SPI_scoreboard::read_cov 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   top.me.obj.read_cov
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group Instance  top.me.obj.read_cov
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+SLAVE_SELECT  1        0         1       100.00  100  1      1        0                    
+MISO_DATA     1        0         1       100.00  100  1      1        0                    
+MOSI_DATA     1        0         1       100.00  100  1      1        0                    
+SPI_INTER_REQ 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SLAVE_SELECT
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SLAVE_SELECT
+
+
+Bins
+
+NAME COUNT AT LEAST 
+ss1  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable MISO_DATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for MISO_DATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable MOSI_DATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for MOSI_DATA
+
+
+Bins
+
+NAME COUNT AT LEAST 
+low  1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SPI_INTER_REQ
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for SPI_INTER_REQ
+
+
+Bins
+
+NAME COUNT AT LEAST 
+inpt 1     1        
+
+

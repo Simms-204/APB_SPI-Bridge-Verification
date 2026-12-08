@@ -35,16 +35,34 @@ module SPI_SHIFTER(input PCLK,
                            shift_register <= 0;
                            temp_reg <= 0;
                            end
-                   else if(send_data_i)
+                   /*else if(send_data_i)
                            begin
                            shift_register <= data_mosi;
                            temp_reg <= 0;
                            end
                    else if(receive_data_i)
-                           data_miso_o <= temp_reg;
+                           data_miso_o <= temp_reg;*/
+                           
+                     else
+                     	begin
+                     		if(send_data_i)
+                     			begin
+                     				shift_register <= data_mosi;
+                           			temp_reg <= 0;
+                     			end
+                     	end
 
 
            end
+           
+           always@(*)// assigning temp_reg to data_miso must be combinational
+           	begin
+           	if(receive_data_i)
+           		begin
+           		data_miso_o = temp_reg;
+           		end
+           	end
+           		
 
 //***************************************************************************************************************************************************************************************************
 // ALWAYS LOGIC FOR NEGEDGE SCLOCK AND POSEDGE MOSI

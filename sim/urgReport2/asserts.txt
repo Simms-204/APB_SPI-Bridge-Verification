@@ -1,0 +1,124 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total          45          0         0
+Category 0     45          0         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total          45          0         0
+Severity 0     45          0         0
+
+-------------------------------------------------------------------------------
+
+Summary for Assertions
+                 NUMBER PERCENT
+Total Number         45  100.00
+Uncovered            39   86.67
+Success               6   13.33
+Failure               0    0.00
+Incomplete            0    0.00
+Without Attempts     39   86.67
+
+-------------------------------------------------------------------------------
+
+Detail Report for Assertions
+
+Assertions Uncovered:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_4                 0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+Assertions Success:
+                  ASSERTIONS                   CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+APB_SPI_pkg.\APB_read::body .unnamed$$_0              0        0        1              1        0          0
+APB_SPI_pkg.\SPI_sequence1::body .unnamed$$_0         0        0        1              1        0          0
+APB_SPI_pkg.\cpol0cpha0lsb1::body .unnamed$$_0        0        0        1              1        0          0
+APB_SPI_pkg.\cpol0cpha0lsb1::body .unnamed$$_1        0        0        1              1        0          0
+APB_SPI_pkg.\cpol0cpha0lsb1::body .unnamed$$_2        0        0        1              1        0          0
+APB_SPI_pkg.\cpol0cpha0lsb1::body .unnamed$$_3        0        0        1              1        0          0
+
+Assertions Without Attempts:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha0lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol0cpha1lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha0lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb0::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\cpol1cpha1lsb1::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\low_power_mode::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_0                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_1                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_2                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_3                 0        0        0              0        0          0
+APB_SPI_pkg.\reset_sequence::body .unnamed$$_4                 0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+

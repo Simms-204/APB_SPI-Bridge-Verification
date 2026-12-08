@@ -20,7 +20,7 @@ always@(posedge pclk,negedge preset_n)     // sclk generation block
 		sclk <= pre_sclk;
 		count <= 0;
 		end
-		else if((spi_mode_i == 2'b00) || (spi_mode_i == 2'b01 && spiswai == 1'b0 ) && ss_i == 1'b0)
+		else if(((spi_mode_i == 2'b00) || (spi_mode_i == 2'b01 && spiswai == 1'b0 ) )&& ss_i == 1'b0)
 			begin
 			if(count == (Baudratedivisor/2)-1)
 			begin

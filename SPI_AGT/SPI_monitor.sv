@@ -106,8 +106,12 @@ endclass
 		
 		
 			
-				wait(!vif.mon_cb.ss_i);
-					
+				//wait(!vif.mon_cb.ss_i);
+				
+				wait(vif.mon_cb.ss_i == 1);   // first: make sure we're BETWEEN frames (SS high)
+				wait(vif.mon_cb.ss_i == 0);   // then: SS goes low = a NEW frame starts
+				
+					`uvm_info("IN SPI_MONITOR","Slave select signal is low",UVM_MEDIUM)					
 					for(int i = 0 ; i < 8 ; i++)
 
 						begin

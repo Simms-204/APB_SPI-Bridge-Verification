@@ -149,7 +149,9 @@ endclass
 
 		#200;
 
-		APB_rdh.start(APB_seqrh); 
+		APB_rdh.start(APB_seqrh);
+		
+		#500;    
 
 
 	endtask 

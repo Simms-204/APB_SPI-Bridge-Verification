@@ -1,0 +1,181 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  ASSERT 
+  0.00   0.00 
+
+Module self-instances :
+
+SCORE  ASSERT NAME    
+  0.00   0.00 uvm_pkg 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       2     0         0.00    0                 0.00    
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            2     0         0.00    0                 0.00    
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                            Attempts Real Successes Failures Incomplete 
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1  0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1 0        0              0        0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_pkg
+===============================================================================
+
+Instance :
+
+SCORE  ASSERT 
+  0.00   0.00 
+
+
+Instance's subtree :
+
+SCORE  ASSERT 
+  0.00   0.00 
+
+
+Module : 
+
+SCORE  ASSERT NAME    
+  0.00   0.00 uvm_pkg 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : APB_SPI_pkg
+===============================================================================
+SCORE  ASSERT 
+ 13.95  13.95 
+
+Module self-instances :
+
+SCORE  ASSERT NAME        
+ 13.95  13.95 APB_SPI_pkg 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : APB_SPI_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       43    6         13.95   6                 13.95   
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            43    6         13.95   6                 13.95   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                               Attempts Real Successes Failures Incomplete 
+\APB_read::body .unnamed$$_0       1        1              0        0          
+\SPI_sequence1::body .unnamed$$_0  1        1              0        0          
+\cpol0cpha0lsb0::body .unnamed$$_0 0        0              0        0          
+\cpol0cpha0lsb0::body .unnamed$$_1 0        0              0        0          
+\cpol0cpha0lsb0::body .unnamed$$_2 0        0              0        0          
+\cpol0cpha0lsb0::body .unnamed$$_3 0        0              0        0          
+\cpol0cpha0lsb1::body .unnamed$$_0 1        1              0        0          
+\cpol0cpha0lsb1::body .unnamed$$_1 1        1              0        0          
+\cpol0cpha0lsb1::body .unnamed$$_2 1        1              0        0          
+\cpol0cpha0lsb1::body .unnamed$$_3 1        1              0        0          
+\cpol0cpha1lsb0::body .unnamed$$_0 0        0              0        0          
+\cpol0cpha1lsb0::body .unnamed$$_1 0        0              0        0          
+\cpol0cpha1lsb0::body .unnamed$$_2 0        0              0        0          
+\cpol0cpha1lsb0::body .unnamed$$_3 0        0              0        0          
+\cpol0cpha1lsb1::body .unnamed$$_0 0        0              0        0          
+\cpol0cpha1lsb1::body .unnamed$$_1 0        0              0        0          
+\cpol0cpha1lsb1::body .unnamed$$_2 0        0              0        0          
+\cpol0cpha1lsb1::body .unnamed$$_3 0        0              0        0          
+\cpol1cpha0lsb0::body .unnamed$$_0 0        0              0        0          
+\cpol1cpha0lsb0::body .unnamed$$_1 0        0              0        0          
+\cpol1cpha0lsb0::body .unnamed$$_2 0        0              0        0          
+\cpol1cpha0lsb0::body .unnamed$$_3 0        0              0        0          
+\cpol1cpha0lsb1::body .unnamed$$_0 0        0              0        0          
+\cpol1cpha0lsb1::body .unnamed$$_1 0        0              0        0          
+\cpol1cpha0lsb1::body .unnamed$$_2 0        0              0        0          
+\cpol1cpha0lsb1::body .unnamed$$_3 0        0              0        0          
+\cpol1cpha1lsb0::body .unnamed$$_0 0        0              0        0          
+\cpol1cpha1lsb0::body .unnamed$$_1 0        0              0        0          
+\cpol1cpha1lsb0::body .unnamed$$_2 0        0              0        0          
+\cpol1cpha1lsb0::body .unnamed$$_3 0        0              0        0          
+\cpol1cpha1lsb1::body .unnamed$$_0 0        0              0        0          
+\cpol1cpha1lsb1::body .unnamed$$_1 0        0              0        0          
+\cpol1cpha1lsb1::body .unnamed$$_2 0        0              0        0          
+\cpol1cpha1lsb1::body .unnamed$$_3 0        0              0        0          
+\low_power_mode::body .unnamed$$_0 0        0              0        0          
+\low_power_mode::body .unnamed$$_1 0        0              0        0          
+\low_power_mode::body .unnamed$$_2 0        0              0        0          
+\low_power_mode::body .unnamed$$_3 0        0              0        0          
+\reset_sequence::body .unnamed$$_0 0        0              0        0          
+\reset_sequence::body .unnamed$$_1 0        0              0        0          
+\reset_sequence::body .unnamed$$_2 0        0              0        0          
+\reset_sequence::body .unnamed$$_3 0        0              0        0          
+\reset_sequence::body .unnamed$$_4 0        0              0        0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : APB_SPI_pkg
+===============================================================================
+
+Instance :
+
+SCORE  ASSERT 
+ 13.95  13.95 
+
+
+Instance's subtree :
+
+SCORE  ASSERT 
+ 13.95  13.95 
+
+
+Module : 
+
+SCORE  ASSERT NAME        
+ 13.95  13.95 APB_SPI_pkg 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

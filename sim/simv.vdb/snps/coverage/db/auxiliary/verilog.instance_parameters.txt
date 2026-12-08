@@ -1,0 +1,6 @@
+top.DUT.B4.spi_run0
+top.DUT.B4.spi_stop2
+top.DUT.B4.spi_wait1
+top.DUT.B4.ENABLE2
+top.DUT.B4.IDLE0
+top.DUT.B4.SETUP1
